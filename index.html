@@ -45,8 +45,10 @@
         ===================== */
         .animated-bg {
             position: fixed;
-            top: 0; left: 0;
-            width: 100%; height: 100%;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
             z-index: -1;
             background: linear-gradient(45deg, #0a0a0a, #1a1a1a);
         }
@@ -63,8 +65,13 @@
         }
 
         @keyframes backgroundPulse {
-            0% { opacity: 0.5; }
-            100% { opacity: 1; }
+            0% {
+                opacity: 0.5;
+            }
+
+            100% {
+                opacity: 1;
+            }
         }
 
         /* =====================
@@ -83,14 +90,21 @@
             border-radius: 50px;
             padding: 6px;
             z-index: 9999;
-            border: 1px solid rgba(255,255,255,0.08);
-            box-shadow: 0 8px 32px rgba(0,0,0,0.5), 0 0 0 1px rgba(0,217,255,0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(0, 217, 255, 0.05);
             animation: slideDown 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) both;
         }
 
         @keyframes slideDown {
-            from { opacity: 0; transform: translateX(-50%) translateY(-40px); }
-            to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+            from {
+                opacity: 0;
+                transform: translateX(-50%) translateY(-40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
         }
 
         .nav-link {
@@ -107,7 +121,7 @@
 
         .nav-link:hover {
             color: var(--foreground);
-            background: rgba(255,255,255,0.06);
+            background: rgba(255, 255, 255, 0.06);
         }
 
         /* ACTIVE STATE - pill indicator */
@@ -152,10 +166,23 @@
         }
 
         @keyframes floatParticle {
-            0%   { transform: translateY(100vh); opacity: 0; }
-            10%  { opacity: 0.5; }
-            90%  { opacity: 0.5; }
-            100% { transform: translateY(-100px); opacity: 0; }
+            0% {
+                transform: translateY(100vh);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 0.5;
+            }
+
+            90% {
+                opacity: 0.5;
+            }
+
+            100% {
+                transform: translateY(-100px);
+                opacity: 0;
+            }
         }
 
         .hero-content {
@@ -166,8 +193,15 @@
         }
 
         @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(40px); }
-            to   { opacity: 1; transform: translateY(0); }
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         .hero-layout {
@@ -195,14 +229,29 @@
         }
 
         @keyframes ringRotate {
-            0%   { background-position: 0% 50%; }
-            50%  { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
         }
 
         @keyframes float {
-            0%, 100% { transform: translateY(0px); }
-            50%       { transform: translateY(-12px); }
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-12px);
+            }
         }
 
         .hero-photo {
@@ -215,7 +264,10 @@
         }
 
         /* Text */
-        .hero-text { flex: 1; text-align: left; }
+        .hero-text {
+            flex: 1;
+            text-align: left;
+        }
 
         .brand-name {
             font-size: 3.2rem;
@@ -231,8 +283,15 @@
         }
 
         @keyframes gradientShift {
-            0%, 100% { background-position: 0% 50%; }
-            50%       { background-position: 100% 50%; }
+
+            0%,
+            100% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
         }
 
         .brand-tagline {
@@ -264,7 +323,7 @@
             background: var(--accent);
             color: #000;
             transform: translateY(-3px);
-            box-shadow: 0 8px 20px rgba(0,217,255,0.25);
+            box-shadow: 0 8px 20px rgba(0, 217, 255, 0.25);
         }
 
         .hero-buttons {
@@ -273,7 +332,8 @@
             margin-top: 2rem;
         }
 
-        .btn-primary, .btn-secondary {
+        .btn-primary,
+        .btn-secondary {
             padding: 13px 30px;
             border-radius: 12px;
             font-weight: 600;
@@ -297,14 +357,23 @@
             content: '';
             position: absolute;
             inset: 0;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
             transform: translateX(-100%);
             transition: transform 0.5s ease;
         }
 
-        .btn-primary:hover::after { transform: translateX(100%); }
-        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(0,217,255,0.35); }
-        .btn-primary:active { transform: scale(0.97); }
+        .btn-primary:hover::after {
+            transform: translateX(100%);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(0, 217, 255, 0.35);
+        }
+
+        .btn-primary:active {
+            transform: scale(0.97);
+        }
 
         .btn-secondary {
             background: transparent;
@@ -315,11 +384,13 @@
         .btn-secondary:hover {
             border-color: var(--accent);
             color: var(--accent);
-            background: rgba(0,217,255,0.06);
+            background: rgba(0, 217, 255, 0.06);
             transform: translateY(-2px);
         }
 
-        .btn-secondary:active { transform: scale(0.97); }
+        .btn-secondary:active {
+            transform: scale(0.97);
+        }
 
         .scroll-indicator {
             position: absolute;
@@ -335,11 +406,21 @@
             animation: bounce 2.5s ease-in-out infinite;
         }
 
-        .scroll-arrow { font-size: 1.4rem; color: var(--accent); }
+        .scroll-arrow {
+            font-size: 1.4rem;
+            color: var(--accent);
+        }
 
         @keyframes bounce {
-            0%, 100% { transform: translateX(-50%) translateY(0); }
-            50%       { transform: translateX(-50%) translateY(8px); }
+
+            0%,
+            100% {
+                transform: translateX(-50%) translateY(0);
+            }
+
+            50% {
+                transform: translateX(-50%) translateY(8px);
+            }
         }
 
         /* =====================
@@ -389,14 +470,14 @@
         }
 
         .filter-btn:hover {
-            border-color: rgba(255,255,255,0.2);
+            border-color: rgba(255, 255, 255, 0.2);
             color: var(--foreground);
         }
 
         .filter-btn.active {
             color: #000;
             border-color: transparent;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
         }
 
         .filter-btn .dot {
@@ -428,7 +509,7 @@
         .portfolio-item:hover {
             transform: translateY(-10px);
             border-color: var(--card-accent, var(--accent));
-            box-shadow: 0 20px 50px rgba(0,0,0,0.4), 0 0 0 1px var(--card-accent, var(--accent)) inset;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4), 0 0 0 1px var(--card-accent, var(--accent)) inset;
         }
 
         /* Category top bar */
@@ -469,10 +550,12 @@
             align-items: center;
             gap: 5px;
             backdrop-filter: blur(10px);
-            border: 1px solid rgba(255,255,255,0.15);
+            border: 1px solid rgba(255, 255, 255, 0.15);
         }
 
-        .category-badge .cat-icon { font-size: 13px; }
+        .category-badge .cat-icon {
+            font-size: 13px;
+        }
 
         .portfolio-content {
             padding: 24px;
@@ -591,7 +674,7 @@
         ===================== */
         .about-section {
             padding: 120px 2rem;
-            background: rgba(255,255,255,0.02);
+            background: rgba(255, 255, 255, 0.02);
             border-top: 1px solid var(--border);
             border-bottom: 1px solid var(--border);
         }
@@ -689,9 +772,17 @@
             margin-bottom: 36px;
         }
 
-        .contact-details { display: flex; flex-direction: column; gap: 20px; }
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
 
-        .contact-item { display: flex; align-items: center; gap: 16px; }
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
 
         .contact-icon {
             font-size: 20px;
@@ -705,8 +796,17 @@
             flex-shrink: 0;
         }
 
-        .contact-text h4 { color: var(--primary); font-weight: 600; margin-bottom: 3px; font-size: 14px; }
-        .contact-text p  { color: var(--secondary); font-size: 14px; }
+        .contact-text h4 {
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 3px;
+            font-size: 14px;
+        }
+
+        .contact-text p {
+            color: var(--secondary);
+            font-size: 14px;
+        }
 
         .contact-form {
             background: var(--card);
@@ -715,7 +815,9 @@
             border: 1px solid var(--border);
         }
 
-        .form-group { margin-bottom: 20px; }
+        .form-group {
+            margin-bottom: 20px;
+        }
 
         .form-label {
             display: block;
@@ -725,7 +827,8 @@
             margin-bottom: 8px;
         }
 
-        .form-input, .form-textarea {
+        .form-input,
+        .form-textarea {
             width: 100%;
             padding: 13px 16px;
             background: var(--background);
@@ -737,13 +840,17 @@
             font-family: inherit;
         }
 
-        .form-input:focus, .form-textarea:focus {
+        .form-input:focus,
+        .form-textarea:focus {
             outline: none;
             border-color: var(--accent);
             box-shadow: 0 0 0 3px rgba(0, 217, 255, 0.1);
         }
 
-        .form-textarea { min-height: 110px; resize: vertical; }
+        .form-textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
 
         .submit-button {
             width: 100%;
@@ -764,14 +871,23 @@
             content: '';
             position: absolute;
             inset: 0;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
             transform: translateX(-100%);
             transition: transform 0.5s ease;
         }
 
-        .submit-button:hover::after { transform: translateX(100%); }
-        .submit-button:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(0,217,255,0.3); }
-        .submit-button:active { transform: scale(0.98); }
+        .submit-button:hover::after {
+            transform: translateX(100%);
+        }
+
+        .submit-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 217, 255, 0.3);
+        }
+
+        .submit-button:active {
+            transform: scale(0.98);
+        }
 
         /* =====================
            FOOTER
@@ -783,7 +899,10 @@
             text-align: center;
         }
 
-        .footer-content { max-width: 700px; margin: 0 auto; }
+        .footer-content {
+            max-width: 700px;
+            margin: 0 auto;
+        }
 
         .footer-brand {
             font-size: 3rem;
@@ -795,7 +914,10 @@
             margin-bottom: 12px;
         }
 
-        .footer-tagline { color: var(--secondary); margin-bottom: 40px; }
+        .footer-tagline {
+            color: var(--secondary);
+            margin-bottom: 40px;
+        }
 
         .social-links {
             display: flex;
@@ -823,7 +945,7 @@
             color: #000;
             border-color: transparent;
             transform: translateY(-4px);
-            box-shadow: 0 8px 20px rgba(0,217,255,0.25);
+            box-shadow: 0 8px 20px rgba(0, 217, 255, 0.25);
         }
 
         .footer-nav {
@@ -844,7 +966,9 @@
             transition: color 0.25s ease;
         }
 
-        .footer-nav-link:hover { color: var(--accent); }
+        .footer-nav-link:hover {
+            color: var(--accent);
+        }
 
         .footer-bottom {
             display: flex;
@@ -856,10 +980,20 @@
             gap: 12px;
         }
 
-        .footer-links { display: flex; gap: 20px; }
+        .footer-links {
+            display: flex;
+            gap: 20px;
+        }
 
-        .footer-link { color: var(--secondary); text-decoration: none; transition: color 0.25s; }
-        .footer-link:hover { color: var(--accent); }
+        .footer-link {
+            color: var(--secondary);
+            text-decoration: none;
+            transition: color 0.25s;
+        }
+
+        .footer-link:hover {
+            color: var(--accent);
+        }
 
         /* =====================
            SCROLL REVEAL
@@ -879,14 +1013,41 @@
            RESPONSIVE
         ===================== */
         @media (max-width: 900px) {
-            .hero-layout { flex-direction: column; gap: 2.5rem; }
-            .hero-text { text-align: center; }
-            .backend-skills { justify-content: center; }
-            .hero-buttons { justify-content: center; }
-            .hero-photo-ring { width: 220px; height: 220px; }
-            .brand-name { font-size: 2.4rem; }
-            .about-content { grid-template-columns: 1fr; gap: 2.5rem; }
-            .contact-container { grid-template-columns: 1fr; gap: 40px; }
+            .hero-layout {
+                flex-direction: column;
+                gap: 2.5rem;
+            }
+
+            .hero-text {
+                text-align: center;
+            }
+
+            .backend-skills {
+                justify-content: center;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .hero-photo-ring {
+                width: 220px;
+                height: 220px;
+            }
+
+            .brand-name {
+                font-size: 2.4rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+
+            .contact-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
         }
 
         @media (max-width: 600px) {
@@ -895,47 +1056,136 @@
                 padding: 5px;
                 gap: 2px;
             }
-            .nav-link { padding: 8px 13px; font-size: 13px; }
-            .portfolio-grid { grid-template-columns: 1fr; }
-            .about-stats { grid-template-columns: 1fr 1fr; }
-            .hero-photo-ring { width: 180px; height: 180px; }
-            .brand-name { font-size: 1.9rem; }
+
+            .nav-link {
+                padding: 8px 13px;
+                font-size: 13px;
+            }
+
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-stats {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .hero-photo-ring {
+                width: 180px;
+                height: 180px;
+            }
+
+            .brand-name {
+                font-size: 1.9rem;
+            }
         }
     </style>
 </head>
 
 <body>
-<div class="animated-bg"></div>
+    <div class="animated-bg"></div>
 
-<div class="createnix-portfolio">
+    <div class="createnix-portfolio">
 
-    <!-- ====== FIXED NAVBAR ====== -->
-    <nav class="main-nav" id="mainNav">
-        <a href="#home"      class="nav-link active" data-section="home">Home</a>
-        <a href="#portfolio" class="nav-link"         data-section="portfolio">Project</a>
-        <a href="#about"     class="nav-link"         data-section="about">About</a>
-        <a href="#contact"   class="nav-link"         data-section="contact">Contact</a>
-    </nav>
+        <!-- ====== FIXED NAVBAR ====== -->
+        <nav class="main-nav" id="mainNav">
+            <a href="#home" class="nav-link active" data-section="home">Home</a>
+            <a href="#portfolio" class="nav-link" data-section="portfolio">Project</a>
+            <a href="#about" class="nav-link" data-section="about">About</a>
+            <a href="#contact" class="nav-link" data-section="contact">Contact</a>
+        </nav>
 
-    <!-- ====== HERO ====== -->
-    <section id="home" class="hero-section">
-        <div class="hero-particles" id="heroParticles"></div>
+        <!-- ====== HERO ====== -->
+        <section id="home" class="hero-section">
+            <div class="hero-particles" id="heroParticles"></div>
 
-        <div class="hero-content">
-            <div class="hero-layout">
-                <div class="hero-photo-wrap">
-                    <div class="hero-photo-ring">
-                        <img src="assets/img/fotofarid.jpg" alt="Muhammad Farid" class="hero-photo">
+            <div class="hero-content">
+                <div class="hero-layout">
+                    <div class="hero-photo-wrap">
+                        <div class="hero-photo-ring">
+                            <img src="assets/img/fotofarid.jpg" alt="Muhammad Farid" class="hero-photo">
+                        </div>
+                    </div>
+
+                    <div class="hero-text">
+                        <h1 class="brand-name">Muhammad Farid Luqman H</h1>
+                        <p class="brand-tagline">
+                            I'm an Informatics Engineering student with a strong focus on Backend Development.
+                        </p>
+
+                        <div class="backend-skills">
+                            <span class="skill-tag">Laravel</span>
+                            <span class="skill-tag">Python</span>
+                            <span class="skill-tag">PostgreSQL</span>
+                            <span class="skill-tag">MongoDB</span>
+                            <span class="skill-tag">MySQL</span>
+                            <span class="skill-tag">REST API</span>
+                            <span class="skill-tag">Go</span>
+                            <span class="skill-tag">Flutter</span>
+                        </div>
+
+                        <div class="hero-buttons">
+                            <a href="#" class="btn-primary" onclick="downloadCV(); return false;">
+                                📄 Download CV
+                            </a>
+                            <a href="#portfolio" class="btn-secondary">
+                                🚀 View Projects
+                            </a>
+                        </div>
                     </div>
                 </div>
+            </div>
 
-                <div class="hero-text">
-                    <h1 class="brand-name">Muhammad Farid Luqman H</h1>
-                    <p class="brand-tagline">
-                        I'm an Informatics Engineering student with a strong focus on Backend Development.
+            <div class="scroll-indicator">
+                <div class="scroll-arrow">↓</div>
+                <span style="font-size:12px;">Explore My Work</span>
+            </div>
+        </section>
+
+        <!-- ====== PORTFOLIO ====== -->
+        <section id="portfolio" class="portfolio-section">
+            <h2 class="section-title reveal">My Projects</h2>
+
+            <!-- Category Filter -->
+            <div class="portfolio-filters reveal" id="portfolioFilters">
+                <button class="filter-btn active" data-filter="all"
+                    style="background: linear-gradient(135deg,var(--accent),var(--accent-secondary)); border-color:transparent; color:#000;">
+                    <span class="dot" style="background:#000;"></span> All
+                </button>
+                <button class="filter-btn" data-filter="web">
+                    <span class="dot" style="background:#00d9ff;"></span> Web Development
+                </button>
+                <button class="filter-btn" data-filter="ui">
+                    <span class="dot" style="background:#ff3366;"></span> UI Frontend
+                </button>
+                <button class="filter-btn" data-filter="mobile">
+                    <span class="dot" style="background:#a855f7;"></span> Mobile
+                </button>
+                <button class="filter-btn" data-filter="data">
+                    <span class="dot" style="background:#22c55e;"></span> Data & AI
+                </button>
+            </div>
+
+            <div class="portfolio-grid" id="portfolioGrid"></div>
+        </section>
+
+        <!-- ====== ABOUT ====== -->
+        <section id="about" class="about-section">
+            <h2 class="section-title reveal">About Me</h2>
+            <div class="about-content">
+                <div class="about-text reveal">
+                    <h3>Hello, I'm Muhammad Farid Luqman Hakim</h3>
+                    <p>
+                        I'm an Informatics Engineering student specializing in backend development with experience in
+                        MySQL, PostgreSQL, HTML, CSS, JavaScript, PHP, Laravel, and Go. I have a passion for building
+                        scalable and reliable systems, particularly through RESTful APIs and efficient database design.
                     </p>
-
-                    <div class="backend-skills">
+                    <p>
+                        With strong skills in problem-solving and teamwork, I enjoy turning complex challenges into
+                        practical solutions. Constantly exploring new technologies, I aim to create impactful
+                        applications that deliver value and support real-world needs.
+                    </p>
+                    <div class="skills-list">
                         <span class="skill-tag">Laravel</span>
                         <span class="skill-tag">Python</span>
                         <span class="skill-tag">PostgreSQL</span>
@@ -945,223 +1195,158 @@
                         <span class="skill-tag">Go</span>
                         <span class="skill-tag">Flutter</span>
                     </div>
+                </div>
 
-                    <div class="hero-buttons">
-                        <a href="#" class="btn-primary" onclick="downloadCV(); return false;">
-                            📄 Download CV
-                        </a>
-                        <a href="#portfolio" class="btn-secondary">
-                            🚀 View Projects
-                        </a>
+                <div class="about-stats reveal">
+                    <div class="stat-item">
+                        <span class="stat-number">&lt;10</span>
+                        <span class="stat-label">Projects Completed</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">2+</span>
+                        <span class="stat-label">Years Experience</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">5+</span>
+                        <span class="stat-label">Tech Stacks</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">∞</span>
+                        <span class="stat-label">Curiosity</span>
                     </div>
                 </div>
             </div>
-        </div>
+        </section>
 
-        <div class="scroll-indicator">
-            <div class="scroll-arrow">↓</div>
-            <span style="font-size:12px;">Explore My Work</span>
-        </div>
-    </section>
+        <!-- ====== CONTACT ====== -->
+        <section id="contact" class="contact-section">
+            <div class="contact-container">
+                <div class="contact-info reveal">
+                    <h2 class="contact-title">Let's Work Together</h2>
+                    <p class="contact-description">
+                        Have a project in mind? Let's discuss how we can bring your ideas to life.
+                        I'm always excited to work on new challenges and create amazing digital experiences.
+                    </p>
 
-    <!-- ====== PORTFOLIO ====== -->
-    <section id="portfolio" class="portfolio-section">
-        <h2 class="section-title reveal">My Projects</h2>
-
-        <!-- Category Filter -->
-        <div class="portfolio-filters reveal" id="portfolioFilters">
-            <button class="filter-btn active" data-filter="all"
-                style="background: linear-gradient(135deg,var(--accent),var(--accent-secondary)); border-color:transparent; color:#000;">
-                <span class="dot" style="background:#000;"></span> All
-            </button>
-            <button class="filter-btn" data-filter="web">
-                <span class="dot" style="background:#00d9ff;"></span> Web Development
-            </button>
-            <button class="filter-btn" data-filter="ui">
-                <span class="dot" style="background:#ff3366;"></span> UI Frontend
-            </button>
-            <button class="filter-btn" data-filter="mobile">
-                <span class="dot" style="background:#a855f7;"></span> Mobile
-            </button>
-        </div>
-
-        <div class="portfolio-grid" id="portfolioGrid"></div>
-    </section>
-
-    <!-- ====== ABOUT ====== -->
-    <section id="about" class="about-section">
-        <h2 class="section-title reveal">About Me</h2>
-        <div class="about-content">
-            <div class="about-text reveal">
-                <h3>Hello, I'm Muhammad Farid Luqman Hakim</h3>
-                <p>
-                    I'm an Informatics Engineering student specializing in backend development with experience in
-                    MySQL, PostgreSQL, HTML, CSS, JavaScript, PHP, Laravel, and Go. I have a passion for building
-                    scalable and reliable systems, particularly through RESTful APIs and efficient database design.
-                </p>
-                <p>
-                    With strong skills in problem-solving and teamwork, I enjoy turning complex challenges into
-                    practical solutions. Constantly exploring new technologies, I aim to create impactful
-                    applications that deliver value and support real-world needs.
-                </p>
-                <div class="skills-list">
-                    <span class="skill-tag">Laravel</span>
-                    <span class="skill-tag">Python</span>
-                    <span class="skill-tag">PostgreSQL</span>
-                    <span class="skill-tag">MongoDB</span>
-                    <span class="skill-tag">MySQL</span>
-                    <span class="skill-tag">REST API</span>
-                    <span class="skill-tag">Go</span>
-                    <span class="skill-tag">Flutter</span>
-                </div>
-            </div>
-
-            <div class="about-stats reveal">
-                <div class="stat-item">
-                    <span class="stat-number">&lt;10</span>
-                    <span class="stat-label">Projects Completed</span>
-                </div>
-                <div class="stat-item">
-                    <span class="stat-number">2+</span>
-                    <span class="stat-label">Years Experience</span>
-                </div>
-                <div class="stat-item">
-                    <span class="stat-number">5+</span>
-                    <span class="stat-label">Tech Stacks</span>
-                </div>
-                <div class="stat-item">
-                    <span class="stat-number">∞</span>
-                    <span class="stat-label">Curiosity</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ====== CONTACT ====== -->
-    <section id="contact" class="contact-section">
-        <div class="contact-container">
-            <div class="contact-info reveal">
-                <h2 class="contact-title">Let's Work Together</h2>
-                <p class="contact-description">
-                    Have a project in mind? Let's discuss how we can bring your ideas to life.
-                    I'm always excited to work on new challenges and create amazing digital experiences.
-                </p>
-
-                <div class="contact-details">
-                    <div class="contact-item">
-                        <div class="contact-icon">📧</div>
-                        <div class="contact-text">
-                            <h4>Email</h4>
-                            <p>mufelhak@gmail.com</p>
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <div class="contact-icon">📧</div>
+                            <div class="contact-text">
+                                <h4>Email</h4>
+                                <p>mufelhak@gmail.com</p>
+                            </div>
                         </div>
-                    </div>
-                    <div class="contact-item">
-                        <div class="contact-icon">📱</div>
-                        <div class="contact-text">
-                            <h4>Phone</h4>
-                            <p>+62 899 2578 090</p>
+                        <div class="contact-item">
+                            <div class="contact-icon">📱</div>
+                            <div class="contact-text">
+                                <h4>Phone</h4>
+                                <p>+62 899 2578 090</p>
+                            </div>
                         </div>
-                    </div>
-                    <div class="contact-item">
-                        <div class="contact-icon">📍</div>
-                        <div class="contact-text">
-                            <h4>Location</h4>
-                            <p>Surabaya, Indonesia</p>
+                        <div class="contact-item">
+                            <div class="contact-icon">📍</div>
+                            <div class="contact-text">
+                                <h4>Location</h4>
+                                <p>Surabaya, Indonesia</p>
+                            </div>
                         </div>
-                    </div>
-                    <div class="contact-item">
-                        <div class="contact-icon">⏰</div>
-                        <div class="contact-text">
-                            <h4>Response Time</h4>
-                            <p>Within 24 hours</p>
+                        <div class="contact-item">
+                            <div class="contact-icon">⏰</div>
+                            <div class="contact-text">
+                                <h4>Response Time</h4>
+                                <p>Within 24 hours</p>
+                            </div>
                         </div>
                     </div>
                 </div>
-            </div>
 
-            <div class="contact-form reveal">
-                <form id="contactForm">
-                    <div class="form-group">
-                        <label class="form-label">Your Name</label>
-                        <input type="text" class="form-input" placeholder="Enter your full name" required>
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label">Email Address</label>
-                        <input type="email" class="form-input" placeholder="Enter your email" required>
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label">Project Type</label>
-                        <select class="form-input" required>
-                            <option value="">Select project type</option>
-                            <option value="web">Web Development</option>
-                            <option value="mobile">Mobile App</option>
-                            <option value="other">Other</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label">Message</label>
-                        <textarea class="form-textarea" placeholder="Tell me about your project..." required></textarea>
-                    </div>
-                    <button type="submit" class="submit-button">Send Message ✉️</button>
-                </form>
-            </div>
-        </div>
-    </section>
-
-    <!-- ====== FOOTER ====== -->
-    <footer class="main-footer">
-        <div class="footer-content">
-            <h3 class="footer-brand">MF.IO</h3>
-            <p class="footer-tagline">Backend Developer That Builds Solutions</p>
-
-            <div class="social-links">
-                <a href="https://twitter.com/muhammadfarid" class="social-link" aria-label="Twitter">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
-                    </svg>
-                </a>
-                <a href="https://linkedin.com/in/faridluqmanh" class="social-link" aria-label="LinkedIn">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-                    </svg>
-                </a>
-                <a href="https://github.com/faridluqmn" class="social-link" aria-label="GitHub">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
-                    </svg>
-                </a>
-            </div>
-
-            <div class="footer-nav">
-                <a href="#home"      class="footer-nav-link">Home</a>
-                <a href="#portfolio" class="footer-nav-link">Portfolio</a>
-                <a href="#about"     class="footer-nav-link">About</a>
-                <a href="#contact"   class="footer-nav-link">Contact</a>
-            </div>
-
-            <div class="footer-bottom">
-                <p>© 2024 Muhammad Farid. All rights reserved.</p>
-                <div class="footer-links">
-                    <a href="#" class="footer-link">Style Guide</a>
-                    <a href="#" class="footer-link">Licenses</a>
-                    <a href="#" class="footer-link">Changelog</a>
+                <div class="contact-form reveal">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label class="form-label">Your Name</label>
+                            <input type="text" class="form-input" placeholder="Enter your full name" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Email Address</label>
+                            <input type="email" class="form-input" placeholder="Enter your email" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Project Type</label>
+                            <select class="form-input" required>
+                                <option value="">Select project type</option>
+                                <option value="web">Web Development</option>
+                                <option value="mobile">Mobile App</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Message</label>
+                            <textarea class="form-textarea" placeholder="Tell me about your project..."
+                                required></textarea>
+                        </div>
+                        <button type="submit" class="submit-button">Send Message ✉️</button>
+                    </form>
                 </div>
             </div>
-        </div>
-    </footer>
+        </section>
 
-</div><!-- end .createnix-portfolio -->
+        <!-- ====== FOOTER ====== -->
+        <footer class="main-footer">
+            <div class="footer-content">
+                <h3 class="footer-brand">MF.IO</h3>
+                <p class="footer-tagline">Backend Developer That Builds Solutions</p>
 
-<script>
-/* ============================================================
-   PARTICLES
-============================================================ */
-(function() {
-    const container = document.getElementById('heroParticles');
-    function spawnParticle() {
-        const p = document.createElement('div');
-        p.className = 'particle';
-        p.style.cssText = `
+                <div class="social-links">
+                    <a href="https://twitter.com/muhammadfarid" class="social-link" aria-label="Twitter">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                        </svg>
+                    </a>
+                    <a href="https://linkedin.com/in/faridluqmanh" class="social-link" aria-label="LinkedIn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+                        </svg>
+                    </a>
+                    <a href="https://github.com/faridluqmn" class="social-link" aria-label="GitHub">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+                        </svg>
+                    </a>
+                </div>
+
+                <div class="footer-nav">
+                    <a href="#home" class="footer-nav-link">Home</a>
+                    <a href="#portfolio" class="footer-nav-link">Portfolio</a>
+                    <a href="#about" class="footer-nav-link">About</a>
+                    <a href="#contact" class="footer-nav-link">Contact</a>
+                </div>
+
+                <div class="footer-bottom">
+                    <p>© 2024 Muhammad Farid. All rights reserved.</p>
+                    <div class="footer-links">
+                        <a href="#" class="footer-link">Style Guide</a>
+                        <a href="#" class="footer-link">Licenses</a>
+                        <a href="#" class="footer-link">Changelog</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+    </div><!-- end .createnix-portfolio -->
+
+    <script>
+        /* ============================================================
+           PARTICLES
+        ============================================================ */
+        (function () {
+            const container = document.getElementById('heroParticles');
+            function spawnParticle() {
+                const p = document.createElement('div');
+                p.className = 'particle';
+                p.style.cssText = `
             left: ${Math.random() * 100}%;
             animation-duration: ${5 + Math.random() * 5}s;
             animation-delay: ${Math.random() * 2}s;
@@ -1169,62 +1354,93 @@
             height: ${2 + Math.random() * 3}px;
             background: ${Math.random() > 0.5 ? '#00d9ff' : '#ff3366'};
         `;
-        container.appendChild(p);
-        setTimeout(() => p.remove(), 10000);
-    }
-    setInterval(spawnParticle, 400);
-})();
+                container.appendChild(p);
+                setTimeout(() => p.remove(), 10000);
+            }
+            setInterval(spawnParticle, 400);
+        })();
 
-/* ============================================================
-   PORTFOLIO DATA & RENDER
-============================================================ */
-const portfolioData = [
-    {
-        title: "SouvStud Marketplace",
-        category: "Web Development",
-        catKey: "web",
-        catIcon: "🌐",
-        year: "2024",
-        description: "Platform marketplace berbasis web yang berfokus pada penjualan souvenir. Menghubungkan penjual dan pembeli dengan tampilan modern, transaksi yang aman, serta fitur pengelolaan produk yang mudah.",
-        tech: ["HTML", "CSS", "JavaScript", "Laravel", "MySQL", "REST API"],
-        image: "assets/img/souvstud-galery.png"
-    },
-    {
-        title: "Souvenir Studio",
-        category: "UI Frontend",
-        catKey: "ui",
-        catIcon: "🎨",
-        year: "2024",
-        description: "Platform marketplace souvenir dengan fokus pada UI/UX. Menggunakan HTML, CSS, dan JavaScript murni dengan desain modern, navigasi intuitif, dan pengalaman pengguna yang interaktif dan responsif.",
-        tech: ["HTML", "CSS", "JavaScript"],
-        image: "assets/img/uisouvstud-galery.png"
-    },
-    {
-        title: "Airsana Water Reminder",
-        category: "Mobile Development",
-        catKey: "mobile",
-        catIcon: "📱",
-        year: "2023",
-        description: "Aplikasi mobile untuk mengingatkan pengguna untuk minum air setiap interval waktu tertentu. Dengan fitur notifikasi, tracking kebiasaan minum air, dan statistik kesehatan.",
-        tech: ["Flutter", "Laravel", "MySQL", "REST API"],
-        image: "assets/img/airsana.png"
-    }
-];
+        /* ============================================================
+           PORTFOLIO DATA & RENDER
+        ============================================================ */
+        const portfolioData = [
+            {
+                title: "SouvStud Marketplace",
+                category: "Web Development",
+                catKey: "web",
+                catIcon: "🌐",
+                year: "2024",
+                description: "Platform marketplace berbasis web yang berfokus pada penjualan souvenir. Menghubungkan penjual dan pembeli dengan tampilan modern, transaksi yang aman, serta fitur pengelolaan produk yang mudah.",
+                tech: ["HTML", "CSS", "JavaScript", "Laravel", "MySQL", "REST API"],
+                image: "assets/img/souvstud-galery.png"
+            },
+            {
+                title: "Souvenir Studio",
+                category: "UI Frontend",
+                catKey: "ui",
+                catIcon: "🎨",
+                year: "2024",
+                description: "Platform marketplace souvenir dengan fokus pada UI/UX. Menggunakan HTML, CSS, dan JavaScript murni dengan desain modern, navigasi intuitif, dan pengalaman pengguna yang interaktif dan responsif.",
+                tech: ["HTML", "CSS", "JavaScript"],
+                image: "assets/img/uisouvstud-galery.png"
+            },
+            {
+                title: "Airsana Water Reminder",
+                category: "Mobile Development",
+                catKey: "mobile",
+                catIcon: "📱",
+                year: "2023",
+                description: "Aplikasi mobile untuk mengingatkan pengguna untuk minum air setiap interval waktu tertentu. Dengan fitur notifikasi, tracking kebiasaan minum air, dan statistik kesehatan.",
+                tech: ["Flutter", "Laravel", "MySQL", "REST API"],
+                image: "assets/img/airsana.png"
+            },
+            {
+                title: "Laundrify Profile",
+                category: "UI Frontend",
+                catKey: "ui",
+                catIcon: "🎨",
+                year: "2025",
+                description: "Website company profile responsif untuk layanan laundry. Dikembangkan dengan desain modern, terstruktur, dan antarmuka profesional yang selaras dengan identitas merek.",
+                tech: ["HTML", "CSS", "JavaScript"],
+                image: "assets/img/laundrify.png"
+            },
+            {
+                title: "Billiard Surabaya",
+                category: "Mobile & Cloud",
+                catKey: "mobile",
+                catIcon: "📍",
+                year: "2026",
+                description: "Aplikasi direktori berbasis lokasi untuk menemukan 15 tempat billiard terdekat di sekitar Universitas Airlangga, terintegrasi dengan backend cloud Firebase.",
+                tech: ["Flutter", "Firebase", "Cloud Storage"],
+                image: "assets/img/billiard.png"
+            },
+            {
+                title: "Predictive ML & Deep Learning",
+                category: "Data Science & AI",
+                catKey: "data",
+                catIcon: "🧠",
+                year: "2025",
+                description: "Implementasi model Machine Learning dan Deep Learning (LSTM, AlexNet, XGBoost, LightGBM) untuk prediksi regresi, analisis data sekuensial, dan klasifikasi gambar.",
+                tech: ["Python", "LSTM", "XGBoost", "Data Analysis"],
+                image: "assets/img/data-ml.png"
+            }
+        ];
 
-const catClass = {
-    web:    'cat-web',
-    ui:     'cat-ui',
-    mobile: 'cat-mobile',
-    cloud:  'cat-cloud'
-};
+        const catClass = {
+            web: 'cat-web',
+            ui: 'cat-ui',
+            mobile: 'cat-mobile',
+            cloud: 'cat-cloud',
+            data: 'cat-cloud'
+        };
 
-function renderPortfolio(filter) {
-    const grid = document.getElementById('portfolioGrid');
-    const filtered = filter === 'all'
-        ? portfolioData
-        : portfolioData.filter(p => p.catKey === filter);
+        function renderPortfolio(filter) {
+            const grid = document.getElementById('portfolioGrid');
+            const filtered = filter === 'all'
+                ? portfolioData
+                : portfolioData.filter(p => p.catKey === filter);
 
-    grid.innerHTML = filtered.map((item, idx) => `
+            grid.innerHTML = filtered.map((item, idx) => `
         <div class="portfolio-item ${catClass[item.catKey] || ''} reveal"
              onclick="viewProject(${portfolioData.indexOf(item)})"
              style="animation-delay:${idx * 0.08}s">
@@ -1251,121 +1467,122 @@ function renderPortfolio(filter) {
         </div>
     `).join('');
 
-    // re-trigger scroll reveal for new cards
-    setTimeout(checkReveal, 50);
-}
-
-function viewProject(id) {
-    window.location.href = `detail_project.html?id=${id}`;
-}
-
-/* ============================================================
-   FILTER TABS
-============================================================ */
-document.getElementById('portfolioFilters').addEventListener('click', function(e) {
-    const btn = e.target.closest('.filter-btn');
-    if (!btn) return;
-
-    document.querySelectorAll('.filter-btn').forEach(b => {
-        b.classList.remove('active');
-        b.style.background = '';
-        b.style.borderColor = '';
-        b.style.color = '';
-    });
-
-    btn.classList.add('active');
-    btn.style.background = 'linear-gradient(135deg, var(--accent), var(--accent-secondary))';
-    btn.style.borderColor = 'transparent';
-    btn.style.color = '#000';
-
-    renderPortfolio(btn.dataset.filter);
-});
-
-/* ============================================================
-   FIXED NAVBAR — active state on scroll
-============================================================ */
-function updateActiveNav() {
-    const sections = ['home', 'portfolio', 'about', 'contact'];
-    const links    = document.querySelectorAll('.nav-link');
-    const scrollY  = window.scrollY + 120;
-
-    let current = 'home';
-    sections.forEach(id => {
-        const el = document.getElementById(id);
-        if (el && el.offsetTop <= scrollY) current = id;
-    });
-
-    links.forEach(link => {
-        const isActive = link.dataset.section === current;
-        link.classList.toggle('active', isActive);
-    });
-}
-
-/* Click on nav → smooth scroll + instant active */
-document.querySelectorAll('.nav-link').forEach(link => {
-    link.addEventListener('click', function(e) {
-        e.preventDefault();
-        const target = document.querySelector(this.getAttribute('href'));
-        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-
-        document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
-        this.classList.add('active');
-    });
-});
-
-window.addEventListener('scroll', updateActiveNav, { passive: true });
-
-/* ============================================================
-   SCROLL REVEAL
-============================================================ */
-function checkReveal() {
-    document.querySelectorAll('.reveal:not(.visible)').forEach(el => {
-        const rect = el.getBoundingClientRect();
-        if (rect.top < window.innerHeight * 0.9) {
-            el.classList.add('visible');
+            // re-trigger scroll reveal for new cards
+            setTimeout(checkReveal, 50);
         }
-    });
-}
 
-window.addEventListener('scroll', checkReveal, { passive: true });
+        function viewProject(id) {
+            window.location.href = `detail_project.html?id=${id}`;
+        }
 
-/* ============================================================
-   CONTACT FORM
-============================================================ */
-document.getElementById('contactForm').addEventListener('submit', function(e) {
-    e.preventDefault();
-    const btn = this.querySelector('.submit-button');
-    btn.textContent = '✅ Sent! I\'ll reply soon.';
-    btn.style.opacity = '0.7';
-    btn.disabled = true;
-    setTimeout(() => {
-        btn.textContent = 'Send Message ✉️';
-        btn.style.opacity = '';
-        btn.disabled = false;
-        this.reset();
-    }, 3000);
-});
+        /* ============================================================
+           FILTER TABS
+        ============================================================ */
+        document.getElementById('portfolioFilters').addEventListener('click', function (e) {
+            const btn = e.target.closest('.filter-btn');
+            if (!btn) return;
 
-/* ============================================================
-   DOWNLOAD CV
-============================================================ */
-function downloadCV() {
-    const link = document.createElement('a');
-    link.href = 'assets/doc/farid-resume.pdf';
-    link.download = 'CV_Farid.pdf';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-}
+            document.querySelectorAll('.filter-btn').forEach(b => {
+                b.classList.remove('active');
+                b.style.background = '';
+                b.style.borderColor = '';
+                b.style.color = '';
+            });
 
-/* ============================================================
-   INIT
-============================================================ */
-document.addEventListener('DOMContentLoaded', function() {
-    renderPortfolio('all');
-    updateActiveNav();
-    checkReveal();
-});
-</script>
+            btn.classList.add('active');
+            btn.style.background = 'linear-gradient(135deg, var(--accent), var(--accent-secondary))';
+            btn.style.borderColor = 'transparent';
+            btn.style.color = '#000';
+
+            renderPortfolio(btn.dataset.filter);
+        });
+
+        /* ============================================================
+           FIXED NAVBAR — active state on scroll
+        ============================================================ */
+        function updateActiveNav() {
+            const sections = ['home', 'portfolio', 'about', 'contact'];
+            const links = document.querySelectorAll('.nav-link');
+            const scrollY = window.scrollY + 120;
+
+            let current = 'home';
+            sections.forEach(id => {
+                const el = document.getElementById(id);
+                if (el && el.offsetTop <= scrollY) current = id;
+            });
+
+            links.forEach(link => {
+                const isActive = link.dataset.section === current;
+                link.classList.toggle('active', isActive);
+            });
+        }
+
+        /* Click on nav → smooth scroll + instant active */
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        window.addEventListener('scroll', updateActiveNav, { passive: true });
+
+        /* ============================================================
+           SCROLL REVEAL
+        ============================================================ */
+        function checkReveal() {
+            document.querySelectorAll('.reveal:not(.visible)').forEach(el => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight * 0.9) {
+                    el.classList.add('visible');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', checkReveal, { passive: true });
+
+        /* ============================================================
+           CONTACT FORM
+        ============================================================ */
+        document.getElementById('contactForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const btn = this.querySelector('.submit-button');
+            btn.textContent = '✅ Sent! I\'ll reply soon.';
+            btn.style.opacity = '0.7';
+            btn.disabled = true;
+            setTimeout(() => {
+                btn.textContent = 'Send Message ✉️';
+                btn.style.opacity = '';
+                btn.disabled = false;
+                this.reset();
+            }, 3000);
+        });
+
+        /* ============================================================
+           DOWNLOAD CV
+        ============================================================ */
+        function downloadCV() {
+            const link = document.createElement('a');
+            link.href = 'assets/doc/farid-resume.pdf';
+            link.download = 'CV_Farid.pdf';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        /* ============================================================
+           INIT
+        ============================================================ */
+        document.addEventListener('DOMContentLoaded', function () {
+            renderPortfolio('all');
+            updateActiveNav();
+            checkReveal();
+        });
+    </script>
 </body>
+
 </html>

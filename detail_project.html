@@ -1,885 +1,1313 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Project Detail - Muhammad Farid</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
-<style>
-:root {
-    --bg: #080810;
-    --surface: #0f0f1a;
-    --card: #13131f;
-    --border: rgba(255,255,255,0.07);
-    --border-bright: rgba(255,255,255,0.14);
-    --text: #f0f0f8;
-    --muted: #6b6b80;
-    --accent: #00d9ff;
-    --accent2: #ff3366;
-    --accent3: #a855f7;
-    --radius: 16px;
-    --font-display: 'Syne', sans-serif;
-    --font-body: 'DM Sans', sans-serif;
-}
-
-*{margin:0;padding:0;box-sizing:border-box;}
-
-html{scroll-behavior:smooth;}
-
-body{
-    font-family:var(--font-body);
-    background:var(--bg);
-    color:var(--text);
-    overflow-x:hidden;
-    line-height:1.6;
-}
-
-/* ─── CURSOR ─── */
-.cursor{
-    width:8px; height:8px;
-    background:var(--accent);
-    border-radius:50%;
-    position:fixed; top:0; left:0;
-    pointer-events:none;
-    z-index:9999;
-    transition:transform 0.1s ease, width 0.3s ease, height 0.3s ease, background 0.3s ease;
-    mix-blend-mode:screen;
-}
-.cursor-ring{
-    width:36px; height:36px;
-    border:1px solid rgba(0,217,255,0.4);
-    border-radius:50%;
-    position:fixed; top:0; left:0;
-    pointer-events:none;
-    z-index:9998;
-    transition:transform 0.12s ease, width 0.3s ease, height 0.3s ease, opacity 0.3s;
-}
-
-/* ─── GRAIN OVERLAY ─── */
-body::before{
-    content:'';
-    position:fixed; inset:0;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
-    opacity:0.025;
-    pointer-events:none;
-    z-index:1;
-}
-
-/* ─── NAV ─── */
-.nav{
-    position:fixed; top:0; left:0; right:0;
-    z-index:1000;
-    padding:18px 40px;
-    display:flex; justify-content:space-between; align-items:center;
-    background:rgba(8,8,16,0.7);
-    backdrop-filter:blur(24px);
-    border-bottom:1px solid var(--border);
-}
-
-.back-btn{
-    display:inline-flex; align-items:center; gap:10px;
-    color:var(--muted);
-    text-decoration:none;
-    font-family:var(--font-body);
-    font-size:14px;
-    font-weight:500;
-    padding:9px 18px;
-    border:1px solid var(--border);
-    border-radius:50px;
-    transition:all 0.3s ease;
-    letter-spacing:0.02em;
-}
-.back-btn:hover{color:var(--accent);border-color:rgba(0,217,255,0.35);background:rgba(0,217,255,0.05);}
-.back-btn svg{transition:transform 0.3s ease;}
-.back-btn:hover svg{transform:translateX(-3px);}
-
-.nav-logo{
-    font-family:var(--font-display);
-    font-size:1.3rem;
-    font-weight:800;
-    background:linear-gradient(135deg,var(--accent),var(--accent2));
-    -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
-}
-
-.nav-right{
-    display:flex; align-items:center; gap:12px;
-    font-size:13px; color:var(--muted);
-}
-
-.nav-dot{
-    width:6px; height:6px; border-radius:50%;
-    background:var(--accent);
-    animation:pulse-dot 2s ease-in-out infinite;
-}
-@keyframes pulse-dot{0%,100%{opacity:1;transform:scale(1);}50%{opacity:0.4;transform:scale(0.7);}}
-
-/* ─── HERO SECTION ─── */
-.hero{
-    min-height:100vh;
-    display:flex; flex-direction:column; justify-content:flex-end;
-    padding:0 40px 80px;
-    position:relative;
-    overflow:hidden;
-}
-
-.hero-bg{
-    position:absolute; inset:0;
-    z-index:0;
-}
-
-.hero-bg img{
-    width:100%; height:100%;
-    object-fit:cover;
-    filter:brightness(0.25) saturate(0.8);
-}
-
-.hero-bg-gradient{
-    position:absolute; inset:0;
-    background:
-        linear-gradient(to top, var(--bg) 0%, rgba(8,8,16,0.6) 40%, rgba(8,8,16,0.2) 100%),
-        linear-gradient(135deg, rgba(0,217,255,0.08) 0%, transparent 50%);
-}
-
-.hero-content{
-    position:relative; z-index:2;
-    max-width:1200px; margin:0 auto; width:100%;
-}
-
-.hero-eyebrow{
-    display:inline-flex; align-items:center; gap:10px;
-    font-size:12px; letter-spacing:0.15em; text-transform:uppercase;
-    color:var(--accent);
-    font-family:var(--font-body);
-    font-weight:500;
-    margin-bottom:24px;
-    opacity:0; animation:fadeUp 0.8s 0.2s ease both;
-}
-
-.hero-eyebrow::before{
-    content:'';
-    display:block; width:30px; height:1px;
-    background:var(--accent);
-}
-
-.hero-title{
-    font-family:var(--font-display);
-    font-size:clamp(3rem,7vw,6.5rem);
-    font-weight:800;
-    line-height:1.0;
-    letter-spacing:-0.02em;
-    color:var(--text);
-    margin-bottom:32px;
-    opacity:0; animation:fadeUp 0.8s 0.35s ease both;
-}
-
-.hero-title span{
-    background:linear-gradient(135deg,var(--accent),var(--accent2));
-    -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
-}
-
-.hero-meta-row{
-    display:flex; align-items:center; gap:16px; flex-wrap:wrap;
-    opacity:0; animation:fadeUp 0.8s 0.5s ease both;
-}
-
-.pill{
-    padding:6px 16px;
-    border-radius:50px;
-    font-size:13px; font-weight:500;
-    border:1px solid var(--border-bright);
-    backdrop-filter:blur(8px);
-    background:rgba(255,255,255,0.05);
-}
-
-.pill.accent{
-    background:rgba(0,217,255,0.12);
-    border-color:rgba(0,217,255,0.3);
-    color:var(--accent);
-}
-
-.pill.accent2{
-    background:rgba(255,51,102,0.12);
-    border-color:rgba(255,51,102,0.3);
-    color:var(--accent2);
-}
-
-.pill.purple{
-    background:rgba(168,85,247,0.12);
-    border-color:rgba(168,85,247,0.3);
-    color:var(--accent3);
-}
-
-/* ─── SCROLL PROGRESS ─── */
-.scroll-progress{
-    position:fixed; top:0; left:0;
-    height:2px; width:0%;
-    background:linear-gradient(90deg,var(--accent),var(--accent2));
-    z-index:9000;
-    transition:width 0.05s linear;
-}
-
-/* ─── MAIN CONTENT WRAPPER ─── */
-.main{
-    max-width:1200px;
-    margin:0 auto;
-    padding:0 40px 120px;
-}
-
-/* ─── SECTION BLOCKS ─── */
-.block{
-    margin-bottom:100px;
-    opacity:0; transform:translateY(40px);
-    transition:opacity 0.8s ease, transform 0.8s ease;
-}
-.block.visible{opacity:1;transform:translateY(0);}
-
-/* ─── SECTION LABEL ─── */
-.section-label{
-    display:flex; align-items:center; gap:12px;
-    font-size:11px; letter-spacing:0.2em; text-transform:uppercase;
-    color:var(--muted); font-weight:500;
-    margin-bottom:28px;
-}
-.section-label::after{
-    content:'';
-    flex:1; height:1px;
-    background:linear-gradient(to right,var(--border-bright),transparent);
-}
-
-/* ─── DESCRIPTION ─── */
-.description-block{
-    display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:start;
-}
-
-.desc-big{
-    font-family:var(--font-display);
-    font-size:clamp(1.5rem,2.5vw,2rem);
-    font-weight:600;
-    line-height:1.35;
-    color:var(--text);
-}
-
-.desc-body{
-    color:var(--muted);
-    font-size:15px; line-height:1.9;
-}
-
-/* ─── STATS ROW ─── */
-.stats-row{
-    display:grid; grid-template-columns:repeat(4,1fr); gap:1px;
-    background:var(--border);
-    border:1px solid var(--border);
-    border-radius:var(--radius);
-    overflow:hidden;
-    margin-bottom:100px;
-}
-
-.stat-cell{
-    background:var(--card);
-    padding:32px 28px;
-    text-align:center;
-    transition:background 0.3s ease;
-}
-.stat-cell:hover{background:var(--surface);}
-
-.stat-n{
-    font-family:var(--font-display);
-    font-size:2.5rem; font-weight:800;
-    background:linear-gradient(135deg,var(--accent),var(--accent2));
-    -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
-    line-height:1;
-    margin-bottom:8px;
-}
-.stat-l{
-    font-size:12px; color:var(--muted);
-    text-transform:uppercase; letter-spacing:0.1em;
-}
-
-/* ─── TECH STACK ─── */
-.tech-grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fill,minmax(120px,1fr));
-    gap:12px;
-}
-
-.tech-item{
-    background:var(--card);
-    border:1px solid var(--border);
-    border-radius:12px;
-    padding:18px 16px;
-    text-align:center;
-    font-size:13px; font-weight:500;
-    transition:all 0.3s ease;
-    position:relative;
-    overflow:hidden;
-    cursor:default;
-}
-
-.tech-item::before{
-    content:'';
-    position:absolute; inset:0;
-    background:linear-gradient(135deg,rgba(0,217,255,0.08),transparent);
-    opacity:0;
-    transition:opacity 0.3s ease;
-}
-
-.tech-item:hover{
-    border-color:rgba(0,217,255,0.3);
-    transform:translateY(-3px);
-    box-shadow:0 12px 30px rgba(0,0,0,0.3);
-}
-
-.tech-item:hover::before{opacity:1;}
-
-.tech-icon{
-    font-size:22px; margin-bottom:8px; display:block;
-}
-
-/* ─── FEATURES LIST ─── */
-.features-grid{
-    display:grid; grid-template-columns:1fr 1fr; gap:0 40px;
-}
-
-.feature-item{
-    display:flex; gap:14px; align-items:flex-start;
-    padding:18px 0;
-    border-bottom:1px solid var(--border);
-    transition:all 0.3s ease;
-}
-
-.feature-item:hover .feature-num{color:var(--accent);}
-
-.feature-num{
-    font-family:var(--font-display);
-    font-size:11px; font-weight:700; letter-spacing:0.1em;
-    color:var(--muted);
-    margin-top:3px; flex-shrink:0;
-    transition:color 0.3s;
-    min-width:24px;
-}
-
-.feature-text{
-    font-size:14px; color:var(--muted);
-    line-height:1.6;
-    transition:color 0.3s ease;
-}
-.feature-item:hover .feature-text{color:var(--text);}
-
-.feature-check{
-    width:20px; height:20px; border-radius:50%;
-    background:rgba(0,217,255,0.1);
-    border:1px solid rgba(0,217,255,0.2);
-    display:flex; align-items:center; justify-content:center;
-    flex-shrink:0; margin-top:2px;
-    transition:all 0.3s ease;
-}
-.feature-item:hover .feature-check{
-    background:rgba(0,217,255,0.2);
-    border-color:var(--accent);
-}
-.feature-check svg{width:10px;height:10px;color:var(--accent);}
-
-/* ─── GALLERY ─── */
-.gallery-layout{
-    display:grid;
-    grid-template-columns:repeat(12,1fr);
-    grid-auto-rows:200px;
-    gap:12px;
-}
-
-.gallery-item{
-    border-radius:12px;
-    overflow:hidden;
-    position:relative;
-    background:var(--card);
-    cursor:pointer;
-}
-
-.gallery-item img{
-    width:100%; height:100%;
-    object-fit:cover;
-    transition:transform 0.6s cubic-bezier(0.25,0.46,0.45,0.94), filter 0.4s ease;
-    filter:brightness(0.85) saturate(0.9);
-}
-
-.gallery-item:hover img{
-    transform:scale(1.06);
-    filter:brightness(1) saturate(1.1);
-}
-
-.gallery-overlay{
-    position:absolute; inset:0;
-    background:linear-gradient(to top,rgba(0,0,0,0.6),transparent);
-    opacity:0; transition:opacity 0.3s ease;
-    display:flex; align-items:flex-end; padding:16px;
-}
-.gallery-item:hover .gallery-overlay{opacity:1;}
-
-.gallery-caption{
-    font-size:12px; color:rgba(255,255,255,0.8);
-    font-weight:500; letter-spacing:0.05em;
-}
-
-/* Grid layout spans */
-.gallery-item:nth-child(1){grid-column:span 7; grid-row:span 2;}
-.gallery-item:nth-child(2){grid-column:span 5;}
-.gallery-item:nth-child(3){grid-column:span 5;}
-.gallery-item:nth-child(4){grid-column:span 4; grid-row:span 2;}
-.gallery-item:nth-child(5){grid-column:span 4;}
-.gallery-item:nth-child(6){grid-column:span 4;}
-
-/* fallback for fewer gallery items */
-.gallery-layout.count-3 .gallery-item:nth-child(1){grid-column:span 8; grid-row:span 2;}
-.gallery-layout.count-3 .gallery-item:nth-child(2){grid-column:span 4; grid-row:span 1;}
-.gallery-layout.count-3 .gallery-item:nth-child(3){grid-column:span 4; grid-row:span 1;}
-.gallery-layout.count-4 .gallery-item:nth-child(1){grid-column:span 7; grid-row:span 2;}
-.gallery-layout.count-4 .gallery-item:nth-child(2){grid-column:span 5;}
-.gallery-layout.count-4 .gallery-item:nth-child(3){grid-column:span 3;}
-.gallery-layout.count-4 .gallery-item:nth-child(4){grid-column:span 2;}
-
-/* ─── LIGHTBOX ─── */
-.lightbox{
-    position:fixed; inset:0;
-    background:rgba(0,0,0,0.92);
-    z-index:9500;
-    display:flex; align-items:center; justify-content:center;
-    opacity:0; pointer-events:none;
-    transition:opacity 0.3s ease;
-    backdrop-filter:blur(12px);
-}
-.lightbox.open{opacity:1; pointer-events:all;}
-.lightbox img{
-    max-width:90vw; max-height:85vh;
-    border-radius:12px;
-    box-shadow:0 40px 100px rgba(0,0,0,0.7);
-    transform:scale(0.9); transition:transform 0.3s ease;
-}
-.lightbox.open img{transform:scale(1);}
-.lightbox-close{
-    position:absolute; top:24px; right:32px;
-    background:none; border:none;
-    color:rgba(255,255,255,0.5);
-    font-size:32px; cursor:pointer;
-    transition:color 0.2s;
-}
-.lightbox-close:hover{color:#fff;}
-
-/* ─── CTA SECTION ─── */
-.cta-section{
-    position:relative;
-    border-radius:24px;
-    overflow:hidden;
-    padding:80px 60px;
-    text-align:center;
-}
-
-.cta-bg{
-    position:absolute; inset:0;
-    background:linear-gradient(135deg,#0d1520,#150d20);
-    z-index:0;
-}
-
-.cta-bg::before{
-    content:'';
-    position:absolute; inset:0;
-    background:
-        radial-gradient(ellipse 60% 60% at 20% 50%, rgba(0,217,255,0.1) 0%, transparent 70%),
-        radial-gradient(ellipse 50% 50% at 80% 30%, rgba(168,85,247,0.1) 0%, transparent 70%);
-}
-
-.cta-border{
-    position:absolute; inset:0;
-    border-radius:24px;
-    border:1px solid var(--border-bright);
-    pointer-events:none;
-}
-
-.cta-content{position:relative;z-index:1;}
-
-.cta-eyebrow{
-    font-size:11px; letter-spacing:0.2em; text-transform:uppercase;
-    color:var(--accent); margin-bottom:20px;
-}
-
-.cta-title{
-    font-family:var(--font-display);
-    font-size:clamp(2rem,4vw,3.5rem);
-    font-weight:800;
-    line-height:1.1;
-    margin-bottom:20px;
-}
-
-.cta-desc{
-    color:var(--muted);
-    font-size:16px; line-height:1.7;
-    max-width:560px; margin:0 auto 40px;
-}
-
-.cta-btns{display:flex; justify-content:center; gap:16px; flex-wrap:wrap;}
-
-.btn{
-    padding:14px 30px;
-    border-radius:50px;
-    text-decoration:none;
-    font-weight:500; font-size:14px;
-    display:inline-flex; align-items:center; gap:8px;
-    transition:all 0.3s ease;
-    letter-spacing:0.02em;
-    position:relative; overflow:hidden;
-}
-
-.btn-primary{
-    background:linear-gradient(135deg,var(--accent),#0097b2);
-    color:#000;
-    border:none;
-}
-.btn-primary::before{
-    content:''; position:absolute; inset:0;
-    background:linear-gradient(90deg,transparent,rgba(255,255,255,0.2),transparent);
-    transform:translateX(-100%); transition:transform 0.5s ease;
-}
-.btn-primary:hover::before{transform:translateX(100%);}
-.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(0,217,255,0.35);}
-
-.btn-ghost{
-    background:transparent;
-    color:var(--text);
-    border:1px solid var(--border-bright);
-}
-.btn-ghost:hover{border-color:rgba(255,255,255,0.25);background:rgba(255,255,255,0.05);transform:translateY(-2px);}
-
-/* ─── KEYFRAMES ─── */
-@keyframes fadeUp{
-    from{opacity:0;transform:translateY(30px);}
-    to{opacity:1;transform:translateY(0);}
-}
-
-/* ─── RESPONSIVE ─── */
-@media(max-width:900px){
-    .hero{padding:0 24px 60px;}
-    .main{padding:0 24px 80px;}
-    .nav{padding:16px 24px;}
-    .description-block{grid-template-columns:1fr;}
-    .features-grid{grid-template-columns:1fr;}
-    .stats-row{grid-template-columns:repeat(2,1fr);}
-    .gallery-layout{grid-template-columns:repeat(2,1fr); grid-auto-rows:180px;}
-    .gallery-item:nth-child(n){grid-column:span 1; grid-row:span 1;}
-    .gallery-item:nth-child(1){grid-column:span 2; grid-row:span 1;}
-    .cta-section{padding:60px 32px;}
-}
-
-@media(max-width:600px){
-    .stats-row{grid-template-columns:repeat(2,1fr);}
-    .tech-grid{grid-template-columns:repeat(3,1fr);}
-    .hero-title{font-size:2.8rem;}
-    .hero-meta-row{gap:8px;}
-    .gallery-layout{grid-auto-rows:140px;}
-    .cta-section{padding:40px 20px;}
-    .cta-btns{flex-direction:column;align-items:center;}
-    .btn{width:100%;justify-content:center;}
-}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Detail - Muhammad Farid</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #080810;
+            --surface: #0f0f1a;
+            --card: #13131f;
+            --border: rgba(255, 255, 255, 0.07);
+            --border-bright: rgba(255, 255, 255, 0.14);
+            --text: #f0f0f8;
+            --muted: #6b6b80;
+            --accent: #00d9ff;
+            --accent2: #ff3366;
+            --accent3: #a855f7;
+            --radius: 16px;
+            --font-display: 'Syne', sans-serif;
+            --font-body: 'DM Sans', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* ─── CURSOR ─── */
+        .cursor {
+            width: 8px;
+            height: 8px;
+            background: var(--accent);
+            border-radius: 50%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.1s ease, width 0.3s ease, height 0.3s ease, background 0.3s ease;
+            mix-blend-mode: screen;
+        }
+
+        .cursor-ring {
+            width: 36px;
+            height: 36px;
+            border: 1px solid rgba(0, 217, 255, 0.4);
+            border-radius: 50%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 9998;
+            transition: transform 0.12s ease, width 0.3s ease, height 0.3s ease, opacity 0.3s;
+        }
+
+        /* ─── GRAIN OVERLAY ─── */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+            opacity: 0.025;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* ─── NAV ─── */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 18px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(8, 8, 16, 0.7);
+            backdrop-filter: blur(24px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--muted);
+            text-decoration: none;
+            font-family: var(--font-body);
+            font-size: 14px;
+            font-weight: 500;
+            padding: 9px 18px;
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            letter-spacing: 0.02em;
+        }
+
+        .back-btn:hover {
+            color: var(--accent);
+            border-color: rgba(0, 217, 255, 0.35);
+            background: rgba(0, 217, 255, 0.05);
+        }
+
+        .back-btn svg {
+            transition: transform 0.3s ease;
+        }
+
+        .back-btn:hover svg {
+            transform: translateX(-3px);
+        }
+
+        .nav-logo {
+            font-family: var(--font-display);
+            font-size: 1.3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .nav-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--accent);
+            animation: pulse-dot 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse-dot {
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.4;
+                transform: scale(0.7);
+            }
+        }
+
+        /* ─── HERO SECTION ─── */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 0 40px 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+        }
+
+        .hero-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.25) saturate(0.8);
+        }
+
+        .hero-bg-gradient {
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(to top, var(--bg) 0%, rgba(8, 8, 16, 0.6) 40%, rgba(8, 8, 16, 0.2) 100%),
+                linear-gradient(135deg, rgba(0, 217, 255, 0.08) 0%, transparent 50%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .hero-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 12px;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--accent);
+            font-family: var(--font-body);
+            font-weight: 500;
+            margin-bottom: 24px;
+            opacity: 0;
+            animation: fadeUp 0.8s 0.2s ease both;
+        }
+
+        .hero-eyebrow::before {
+            content: '';
+            display: block;
+            width: 30px;
+            height: 1px;
+            background: var(--accent);
+        }
+
+        .hero-title {
+            font-family: var(--font-display);
+            font-size: clamp(3rem, 7vw, 6.5rem);
+            font-weight: 800;
+            line-height: 1.0;
+            letter-spacing: -0.02em;
+            color: var(--text);
+            margin-bottom: 32px;
+            opacity: 0;
+            animation: fadeUp 0.8s 0.35s ease both;
+        }
+
+        .hero-title span {
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-meta-row {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            opacity: 0;
+            animation: fadeUp 0.8s 0.5s ease both;
+        }
+
+        .pill {
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 500;
+            border: 1px solid var(--border-bright);
+            backdrop-filter: blur(8px);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .pill.accent {
+            background: rgba(0, 217, 255, 0.12);
+            border-color: rgba(0, 217, 255, 0.3);
+            color: var(--accent);
+        }
+
+        .pill.accent2 {
+            background: rgba(255, 51, 102, 0.12);
+            border-color: rgba(255, 51, 102, 0.3);
+            color: var(--accent2);
+        }
+
+        .pill.purple {
+            background: rgba(168, 85, 247, 0.12);
+            border-color: rgba(168, 85, 247, 0.3);
+            color: var(--accent3);
+        }
+
+        /* ─── SCROLL PROGRESS ─── */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 2px;
+            width: 0%;
+            background: linear-gradient(90deg, var(--accent), var(--accent2));
+            z-index: 9000;
+            transition: width 0.05s linear;
+        }
+
+        /* ─── MAIN CONTENT WRAPPER ─── */
+        .main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px 120px;
+        }
+
+        /* ─── SECTION BLOCKS ─── */
+        .block {
+            margin-bottom: 100px;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .block.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ─── SECTION LABEL ─── */
+        .section-label {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 11px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--muted);
+            font-weight: 500;
+            margin-bottom: 28px;
+        }
+
+        .section-label::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(to right, var(--border-bright), transparent);
+        }
+
+        /* ─── DESCRIPTION ─── */
+        .description-block {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: start;
+        }
+
+        .desc-big {
+            font-family: var(--font-display);
+            font-size: clamp(1.5rem, 2.5vw, 2rem);
+            font-weight: 600;
+            line-height: 1.35;
+            color: var(--text);
+        }
+
+        .desc-body {
+            color: var(--muted);
+            font-size: 15px;
+            line-height: 1.9;
+        }
+
+        /* ─── STATS ROW ─── */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1px;
+            background: var(--border);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            margin-bottom: 100px;
+        }
+
+        .stat-cell {
+            background: var(--card);
+            padding: 32px 28px;
+            text-align: center;
+            transition: background 0.3s ease;
+        }
+
+        .stat-cell:hover {
+            background: var(--surface);
+        }
+
+        .stat-n {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        .stat-l {
+            font-size: 12px;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        /* ─── TECH STACK ─── */
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 12px;
+        }
+
+        .tech-item {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 18px 16px;
+            text-align: center;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            cursor: default;
+        }
+
+        .tech-item::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(0, 217, 255, 0.08), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .tech-item:hover {
+            border-color: rgba(0, 217, 255, 0.3);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .tech-item:hover::before {
+            opacity: 1;
+        }
+
+        .tech-icon {
+            font-size: 22px;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        /* ─── FEATURES LIST ─── */
+        .features-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0 40px;
+        }
+
+        .feature-item {
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+            padding: 18px 0;
+            border-bottom: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .feature-item:hover .feature-num {
+            color: var(--accent);
+        }
+
+        .feature-num {
+            font-family: var(--font-display);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            color: var(--muted);
+            margin-top: 3px;
+            flex-shrink: 0;
+            transition: color 0.3s;
+            min-width: 24px;
+        }
+
+        .feature-text {
+            font-size: 14px;
+            color: var(--muted);
+            line-height: 1.6;
+            transition: color 0.3s ease;
+        }
+
+        .feature-item:hover .feature-text {
+            color: var(--text);
+        }
+
+        .feature-check {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: rgba(0, 217, 255, 0.1);
+            border: 1px solid rgba(0, 217, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .feature-item:hover .feature-check {
+            background: rgba(0, 217, 255, 0.2);
+            border-color: var(--accent);
+        }
+
+        .feature-check svg {
+            width: 10px;
+            height: 10px;
+            color: var(--accent);
+        }
+
+        /* ─── GALLERY ─── */
+        /* ─── GALLERY SHOWCASE ─── */
+        .gallery-showcase {
+            display: flex;
+            gap: 24px;
+            height: 540px;
+            margin-top: 16px;
+        }
+
+        @media(max-width: 900px) {
+            .gallery-showcase {
+                flex-direction: column;
+                height: auto;
+            }
+        }
+
+        .gallery-main {
+            flex: 1;
+            border-radius: 16px;
+            overflow: hidden;
+            position: relative;
+            background: #080810;
+            border: 1px solid var(--border);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            cursor: pointer;
+        }
+
+        .gallery-main img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .gallery-main:hover img {
+            transform: scale(1.03);
+        }
+
+        .gallery-zoom-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.5);
+            background: rgba(0, 217, 255, 0.2);
+            color: var(--accent);
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(0, 217, 255, 0.3);
+        }
+
+        .gallery-main:hover .gallery-zoom-icon {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .gallery-thumbnails {
+            width: 280px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            grid-auto-rows: minmax(80px, 160px);
+            gap: 12px;
+            align-content: start;
+            overflow: hidden;
+        }
+
+        @media(max-width: 900px) {
+            .gallery-thumbnails {
+                width: 100%;
+                grid-template-columns: repeat(3, 1fr);
+                grid-auto-rows: 100px;
+            }
+        }
+
+        .gallery-thumb {
+            width: 100%;
+            height: 100%;
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            border: 2px solid transparent;
+            opacity: 0.5;
+            transition: all 0.3s ease;
+            background: var(--card);
+        }
+
+        .gallery-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .gallery-thumb:hover {
+            opacity: 0.8;
+        }
+
+        .gallery-thumb.active {
+            opacity: 1;
+            border-color: var(--accent);
+            box-shadow: 0 4px 15px rgba(0, 217, 255, 0.2);
+        }
+
+        /* ─── LIGHTBOX ─── */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.92);
+            z-index: 9500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            backdrop-filter: blur(12px);
+        }
+
+        .lightbox.open {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .lightbox img {
+            max-width: 90vw;
+            max-height: 85vh;
+            border-radius: 12px;
+            box-shadow: 0 40px 100px rgba(0, 0, 0, 0.7);
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+
+        .lightbox.open img {
+            transform: scale(1);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 24px;
+            right: 32px;
+            background: none;
+            border: none;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 32px;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .lightbox-close:hover {
+            color: #fff;
+        }
+
+        /* ─── CTA SECTION ─── */
+        .cta-section {
+            position: relative;
+            border-radius: 24px;
+            overflow: hidden;
+            padding: 80px 60px;
+            text-align: center;
+        }
+
+        .cta-bg {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, #0d1520, #150d20);
+            z-index: 0;
+        }
+
+        .cta-bg::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 60% 60% at 20% 50%, rgba(0, 217, 255, 0.1) 0%, transparent 70%),
+                radial-gradient(ellipse 50% 50% at 80% 30%, rgba(168, 85, 247, 0.1) 0%, transparent 70%);
+        }
+
+        .cta-border {
+            position: absolute;
+            inset: 0;
+            border-radius: 24px;
+            border: 1px solid var(--border-bright);
+            pointer-events: none;
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-eyebrow {
+            font-size: 11px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+
+        .cta-title {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .cta-desc {
+            color: var(--muted);
+            font-size: 16px;
+            line-height: 1.7;
+            max-width: 560px;
+            margin: 0 auto 40px;
+        }
+
+        .cta-btns {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 14px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            letter-spacing: 0.02em;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), #0097b2);
+            color: #000;
+            border: none;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.5s ease;
+        }
+
+        .btn-primary:hover::before {
+            transform: translateX(100%);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(0, 217, 255, 0.35);
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--text);
+            border: 1px solid var(--border-bright);
+        }
+
+        .btn-ghost:hover {
+            border-color: rgba(255, 255, 255, 0.25);
+            background: rgba(255, 255, 255, 0.05);
+            transform: translateY(-2px);
+        }
+
+        /* ─── KEYFRAMES ─── */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ─── RESPONSIVE ─── */
+        @media(max-width:900px) {
+            .hero {
+                padding: 0 24px 60px;
+            }
+
+            .main {
+                padding: 0 24px 80px;
+            }
+
+            .nav {
+                padding: 16px 24px;
+            }
+
+            .description-block {
+                grid-template-columns: 1fr;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-row {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .gallery-layout {
+                grid-template-columns: repeat(2, 1fr);
+                grid-auto-rows: 180px;
+            }
+
+            .gallery-item:nth-child(n) {
+                grid-column: span 1;
+                grid-row: span 1;
+            }
+
+            .gallery-item:nth-child(1) {
+                grid-column: span 2;
+                grid-row: span 1;
+            }
+
+            .cta-section {
+                padding: 60px 32px;
+            }
+        }
+
+        @media(max-width:600px) {
+            .stats-row {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .tech-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .hero-title {
+                font-size: 2.8rem;
+            }
+
+            .hero-meta-row {
+                gap: 8px;
+            }
+
+            .gallery-layout {
+                grid-auto-rows: 140px;
+            }
+
+            .cta-section {
+                padding: 40px 20px;
+            }
+
+            .cta-btns {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
-<!-- Custom cursor -->
-<div class="cursor" id="cursor"></div>
-<div class="cursor-ring" id="cursorRing"></div>
+    <!-- Custom cursor -->
+    <div class="cursor" id="cursor"></div>
+    <div class="cursor-ring" id="cursorRing"></div>
 
-<!-- Scroll progress -->
-<div class="scroll-progress" id="scrollProgress"></div>
+    <!-- Scroll progress -->
+    <div class="scroll-progress" id="scrollProgress"></div>
 
-<!-- Lightbox -->
-<div class="lightbox" id="lightbox">
-    <button class="lightbox-close" onclick="closeLightbox()">×</button>
-    <img src="" alt="" id="lightboxImg">
-</div>
-
-<!-- Navigation -->
-<nav class="nav">
-    <a href="index.html" class="back-btn">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-            <path d="M19 12H5M5 12l7 7M5 12l7-7"/>
-        </svg>
-        Back to Portfolio
-    </a>
-    <div class="nav-logo">MF.IO</div>
-    <div class="nav-right">
-        <div class="nav-dot"></div>
-        <span id="navStatus">Loading…</span>
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" onclick="closeLightbox()">×</button>
+        <img src="" alt="" id="lightboxImg">
     </div>
-</nav>
 
-<!-- Hero -->
-<section class="hero">
-    <div class="hero-bg">
-        <img src="" alt="" id="heroBgImg">
-        <div class="hero-bg-gradient"></div>
-    </div>
-    <div class="hero-content">
-        <div class="hero-eyebrow" id="heroCategory">Category</div>
-        <h1 class="hero-title" id="heroTitle">Project <span>Title</span></h1>
-        <div class="hero-meta-row" id="heroMeta"></div>
-    </div>
-</section>
-
-<!-- Main -->
-<main class="main">
-
-    <!-- Stats -->
-    <div class="stats-row block" id="statsRow"></div>
-
-    <!-- Description -->
-    <div class="block" id="descBlock">
-        <div class="section-label">Overview</div>
-        <div class="description-block">
-            <div class="desc-big" id="descBig"></div>
-            <div class="desc-body" id="descBody"></div>
+    <!-- Navigation -->
+    <nav class="nav">
+        <a href="index.html" class="back-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M19 12H5M5 12l7 7M5 12l7-7" />
+            </svg>
+            Back to Portfolio
+        </a>
+        <div class="nav-logo">MF.IO</div>
+        <div class="nav-right">
+            <div class="nav-dot"></div>
+            <span id="navStatus">Loading…</span>
         </div>
-    </div>
+    </nav>
 
-    <!-- Tech Stack -->
-    <div class="block" id="techBlock">
-        <div class="section-label">Tech Stack</div>
-        <div class="tech-grid" id="techGrid"></div>
-    </div>
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-bg">
+            <img src="" alt="" id="heroBgImg">
+            <div class="hero-bg-gradient"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-eyebrow" id="heroCategory">Category</div>
+            <h1 class="hero-title" id="heroTitle">Project <span>Title</span></h1>
+            <div class="hero-meta-row" id="heroMeta"></div>
+        </div>
+    </section>
 
-    <!-- Features -->
-    <div class="block" id="featuresBlock">
-        <div class="section-label">Key Features</div>
-        <div class="features-grid" id="featuresList"></div>
-    </div>
+    <!-- Main -->
+    <main class="main">
 
-    <!-- Gallery -->
-    <div class="block" id="galleryBlock">
-        <div class="section-label">Gallery</div>
-        <div class="gallery-layout" id="galleryGrid"></div>
-    </div>
+        <!-- Stats -->
+        <div class="stats-row block" id="statsRow"></div>
 
-    <!-- CTA -->
-    <div class="block cta-section">
-        <div class="cta-bg"></div>
-        <div class="cta-border"></div>
-        <div class="cta-content">
-            <p class="cta-eyebrow">Let's Build Together</p>
-            <h2 class="cta-title">Interested in similar work?</h2>
-            <p class="cta-desc">Have a project in mind? Let's discuss how I can help bring your ideas to life with modern tech and clean architecture.</p>
-            <div class="cta-btns">
-                <a href="index.html#contact" class="btn btn-primary">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
-                    </svg>
-                    Get in Touch
-                </a>
-                <a href="index.html#portfolio" class="btn btn-ghost">
-                    View All Projects
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M5 12h14M12 5l7 7-7 7"/>
-                    </svg>
-                </a>
+        <!-- Description -->
+        <div class="block" id="descBlock">
+            <div class="section-label">Overview</div>
+            <div class="description-block">
+                <div class="desc-big" id="descBig"></div>
+                <div class="desc-body">
+                    <div id="descBody" style="margin-bottom: 24px;"></div>
+                    <a href="#" id="githubBtn" target="_blank" class="btn btn-ghost"
+                        style="display: none; position: relative; z-index: 50; align-items: center; gap: 8px; width: fit-content; padding: 12px 24px; border-radius: 50px;">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
+                        </svg>
+                        View Source Code
+                    </a>
+                </div>
             </div>
         </div>
-    </div>
 
-</main>
+        <!-- Tech Stack -->
+        <div class="block" id="techBlock">
+            <div class="section-label">Tech Stack</div>
+            <div class="tech-grid" id="techGrid"></div>
+        </div>
 
-<script>
-/* ══════════════════════════════════
-   PROJECT DATA
-══════════════════════════════════ */
-const projects = {
-    0:{
-        title:"SouvStud Marketplace",
-        category:"Web Development",
-        year:"2024",
-        status:"Completed",
-        client:"Academic Project",
-        duration:"3 Months",
-        role:"Full-Stack Developer",
-        description:"SouvStud adalah platform marketplace berbasis web yang berfokus pada penjualan souvenir. Sistem ini dirancang untuk menghubungkan penjual dan pembeli souvenir dalam satu tempat dengan tampilan modern, transaksi aman, serta fitur pengelolaan produk yang mudah digunakan.",
-        descShort:"A full-featured souvenir marketplace connecting buyers and sellers — built for scale, speed, and great UX.",
-        image:"assets/img/souvstud-galery.png",
-        catKey:"web",
-        tech:[
-            {name:"Laravel",icon:"🟠"},
-            {name:"MySQL",icon:"🐬"},
-            {name:"REST API",icon:"🔌"},
-            {name:"JavaScript",icon:"🟡"},
-            {name:"HTML",icon:"🔶"},
-            {name:"CSS",icon:"🔷"},
-        ],
-        features:[
-            "Sistem registrasi & login untuk penjual dan pembeli",
-            "Katalog produk dengan pencarian & filter canggih",
-            "Shopping cart untuk kemudahan transaksi",
-            "Dashboard penjual: tambah, edit, hapus produk",
-            "Manajemen pesanan real-time untuk semua pihak",
-            "Desain responsif untuk semua ukuran layar",
-            "REST API backend terstruktur & aman",
-            "Autentikasi berbasis session yang handal",
-        ],
-        gallery:[
-            "assets/img/souvstud-galery.png",
-            "assets/img/souvstud-galery1.png",
-            "assets/img/souvstud-galery2.png",
-            "assets/img/souvstud-galery3.png",
-            "assets/img/souvstud-galery4.png",
-            "assets/img/souvstud-galery5.png",
-        ],
-        stats:[
-            {n:"6+",l:"Tech Stack"},
-            {n:"8",l:"Key Features"},
-            {n:"3",l:"Months Build"},
-            {n:"100%",l:"Responsive"},
-        ]
-    },
-    1:{
-        title:"Souvenir Studio",
-        category:"UI Frontend",
-        year:"2024",
-        status:"Completed",
-        client:"Academic Project",
-        duration:"1 Month",
-        role:"UI Developer",
-        description:"SouvenirStudio adalah platform marketplace souvenir dengan fokus pada pengembangan antarmuka menggunakan HTML, CSS, dan JavaScript murni. Desain menekankan pada tampilan modern, navigasi intuitif, dan pengalaman pengguna yang interaktif serta responsif.",
-        descShort:"Pure HTML/CSS/JS UI — a pixel-perfect, responsive souvenir marketplace front-end with smooth interactions.",
-        image:"assets/img/uisouvstud-galery.png",
-        catKey:"ui",
-        tech:[
-            {name:"HTML5",icon:"🔶"},
-            {name:"CSS3",icon:"🔷"},
-            {name:"JavaScript",icon:"🟡"},
-        ],
-        features:[
-            "Antarmuka modern & responsif di semua perangkat",
-            "Navigasi simpel dan ramah pengguna",
-            "Desain produk visual yang menonjolkan souvenir",
-            "Interaksi halus berbasis vanilla JavaScript",
-            "Struktur halaman bersih dan terorganisir",
-            "Animasi transisi yang smooth",
-        ],
-        gallery:[
-            "assets/img/uisouvstud-galery.png",
-            "assets/img/uisouvstud-galery1.png",
-            "assets/img/uisouvstud-galery2.png",
-            "assets/img/uisouvstud-galery3.png",
-        ],
-        stats:[
-            {n:"3",l:"Tech Stack"},
-            {n:"6",l:"Key Features"},
-            {n:"1",l:"Month Build"},
-            {n:"100%",l:"Vanilla JS"},
-        ]
-    },
-    2:{
-        title:"Airsana",
-        category:"Mobile + Backend",
-        year:"2024",
-        status:"Completed",
-        client:"Academic Project",
-        duration:"2 Months",
-        role:"Mobile & Backend Dev",
-        description:"Airsana adalah aplikasi mobile untuk membantu pengguna melacak konsumsi air harian dan menjaga hidrasi. Dilengkapi pengingat minum otomatis, pencatatan konsumsi harian, target hidrasi yang dapat disesuaikan, serta backend Laravel dengan API terstruktur.",
-        descShort:"A Flutter hydration tracker with smart reminders, progress charts, and a full Laravel REST API backend.",
-        image:"assets/img/airsana.png",
-        catKey:"mobile",
-        tech:[
-            {name:"Flutter",icon:"🐦"},
-            {name:"Dart",icon:"🎯"},
-            {name:"Laravel",icon:"🟠"},
-            {name:"MySQL",icon:"🐬"},
-            {name:"REST API",icon:"🔌"},
-            {name:"Notifications",icon:"🔔"},
-        ],
-        features:[
-            "Pencatatan konsumsi air harian ke server",
-            "Pengingat minum otomatis via local notifications",
-            "Target hidrasi harian yang dapat dikustomisasi",
-            "Riwayat konsumsi & grafik progress hidrasi",
-            "Backend Laravel dengan REST API & autentikasi",
-            "Database MySQL untuk penyimpanan data user",
-        ],
-        gallery:[
-            "assets/img/airsana.png",
-            "assets/img/airsana1.png",
-            "assets/img/airsana2.png",
-            "assets/img/airsana3.png",
-        ],
-        stats:[
-            {n:"6",l:"Tech Stack"},
-            {n:"6",l:"Key Features"},
-            {n:"2",l:"Months Build"},
-            {n:"2",l:"Platforms"},
-        ]
-    }
-};
+        <!-- Features -->
+        <div class="block" id="featuresBlock">
+            <div class="section-label">Key Features</div>
+            <div class="features-grid" id="featuresList"></div>
+        </div>
 
-/* ══════════════════════════════════
-   CATEGORY ACCENT
-══════════════════════════════════ */
-const catAccent = {
-    web:"#00d9ff",
-    ui:"#ff3366",
-    mobile:"#a855f7",
-    cloud:"#22c55e"
-};
+        <!-- Gallery -->
+        <div class="block" id="galleryBlock">
+            <div class="section-label">Gallery</div>
+            <div class="gallery-showcase">
+                <div class="gallery-main" id="galleryMain">
+                    <!-- main img injected here -->
+                </div>
+                <div class="gallery-thumbnails" id="galleryThumbs">
+                    <!-- thumbnails injected here -->
+                </div>
+            </div>
+        </div>
 
-/* ══════════════════════════════════
-   POPULATE
-══════════════════════════════════ */
-function init(){
-    const id = new URLSearchParams(location.search).get('id') || '0';
-    const p  = projects[id];
-    if(!p){ location.href='index.html#portfolio'; return; }
+        <!-- CTA -->
+        <div class="block cta-section">
+            <div class="cta-bg"></div>
+            <div class="cta-border"></div>
+            <div class="cta-content">
+                <p class="cta-eyebrow">Let's Build Together</p>
+                <h2 class="cta-title">Interested in similar work?</h2>
+                <p class="cta-desc">Have a project in mind? Let's discuss how I can help bring your ideas to life with
+                    modern tech and clean architecture.</p>
+                <div class="cta-btns">
+                    <a href="index.html#contact" class="btn btn-primary">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                        </svg>
+                        Get in Touch
+                    </a>
+                    <a href="index.html#portfolio" class="btn btn-ghost">
+                        View All Projects
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
 
-    const accent = catAccent[p.catKey] || '#00d9ff';
-    document.documentElement.style.setProperty('--accent', accent);
+    </main>
 
-    document.title = `${p.title} — Muhammad Farid`;
+    <script>
+        /* ══════════════════════════════════
+           PROJECT DATA
+        ══════════════════════════════════ */
+        const projects = {
+            0: {
+                title: "SouvStud Marketplace",
+                category: "Web Development",
+                year: "2024",
+                status: "Completed",
+                client: "Academic Project",
+                duration: "3 Months",
+                role: "Full-Stack Developer",
+                description: "SouvStud adalah platform marketplace berbasis web yang berfokus pada penjualan souvenir. Sistem ini dirancang untuk menghubungkan penjual dan pembeli souvenir dalam satu tempat dengan tampilan modern, transaksi aman, serta fitur pengelolaan produk yang mudah digunakan.",
+                descShort: "A full-featured souvenir marketplace connecting buyers and sellers — built for scale, speed, and great UX.",
+                image: "assets/img/souvstud-galery.png",
+                catKey: "web",
+                github: "https://github.com/faridluqmn/SouvStud.git",
+                tech: [
+                    { name: "Laravel", icon: "🟠" },
+                    { name: "MySQL", icon: "🐬" },
+                    { name: "REST API", icon: "🔌" },
+                    { name: "JavaScript", icon: "🟡" },
+                    { name: "HTML", icon: "🔶" },
+                    { name: "CSS", icon: "🔷" },
+                ],
+                features: [
+                    "Sistem registrasi & login untuk penjual dan pembeli",
+                    "Katalog produk dengan pencarian & filter canggih",
+                    "Shopping cart untuk kemudahan transaksi",
+                    "Dashboard penjual: tambah, edit, hapus produk",
+                    "Manajemen pesanan real-time untuk semua pihak",
+                    "Desain responsif untuk semua ukuran layar",
+                    "REST API backend terstruktur & aman",
+                    "Autentikasi berbasis session yang handal",
+                ],
+                gallery: [
+                    "assets/img/souvstud-galery.png",
+                    "assets/img/souvstud-galery1.png",
+                    "assets/img/souvstud-galery2.png",
+                    "assets/img/souvstud-galery3.png",
+                    "assets/img/souvstud-galery4.png",
+                    "assets/img/souvstud-galery5.png",
+                ],
+                stats: [
+                    { n: "6+", l: "Tech Stack" },
+                    { n: "8", l: "Key Features" },
+                    { n: "3", l: "Months Build" },
+                    { n: "100%", l: "Responsive" },
+                ]
+            },
+            1: {
+                title: "Souvenir Studio",
+                category: "UI Frontend",
+                year: "2024",
+                status: "Completed",
+                client: "Academic Project",
+                duration: "1 Month",
+                role: "UI Developer",
+                description: "SouvenirStudio adalah platform marketplace souvenir dengan fokus pada pengembangan antarmuka menggunakan HTML, CSS, dan JavaScript murni. Desain menekankan pada tampilan modern, navigasi intuitif, dan pengalaman pengguna yang interaktif serta responsif.",
+                descShort: "Pure HTML/CSS/JS UI — a pixel-perfect, responsive souvenir marketplace front-end with smooth interactions.",
+                image: "assets/img/uisouvstud-galery.png",
+                catKey: "ui",
+                github: "#",
+                tech: [
+                    { name: "HTML5", icon: "🔶" },
+                    { name: "CSS3", icon: "🔷" },
+                    { name: "JavaScript", icon: "🟡" },
+                ],
+                features: [
+                    "Antarmuka modern & responsif di semua perangkat",
+                    "Navigasi simpel dan ramah pengguna",
+                    "Desain produk visual yang menonjolkan souvenir",
+                    "Interaksi halus berbasis vanilla JavaScript",
+                    "Struktur halaman bersih dan terorganisir",
+                    "Animasi transisi yang smooth",
+                ],
+                gallery: [
+                    "assets/img/uisouvstud-galery.png",
+                    "assets/img/uisouvstud-galery1.png",
+                    "assets/img/uisouvstud-galery2.png",
+                    "assets/img/uisouvstud-galery3.png",
+                ],
+                stats: [
+                    { n: "3", l: "Tech Stack" },
+                    { n: "6", l: "Key Features" },
+                    { n: "1", l: "Month Build" },
+                    { n: "100%", l: "Vanilla JS" },
+                ]
+            },
+            2: {
+                title: "Airsana",
+                category: "Mobile + Backend",
+                year: "2024",
+                status: "Completed",
+                client: "Academic Project",
+                duration: "2 Months",
+                role: "Mobile & Backend Dev",
+                description: "Airsana adalah aplikasi mobile untuk membantu pengguna melacak konsumsi air harian dan menjaga hidrasi. Dilengkapi pengingat minum otomatis, pencatatan konsumsi harian, target hidrasi yang dapat disesuaikan, serta backend Laravel dengan API terstruktur.",
+                descShort: "A Flutter hydration tracker with smart reminders, progress charts, and a full Laravel REST API backend.",
+                image: "assets/img/airsana.png",
+                catKey: "mobile",
+                github: "#",
+                tech: [
+                    { name: "Flutter", icon: "🐦" },
+                    { name: "Dart", icon: "🎯" },
+                    { name: "Laravel", icon: "🟠" },
+                    { name: "MySQL", icon: "🐬" },
+                    { name: "REST API", icon: "🔌" },
+                    { name: "Notifications", icon: "🔔" },
+                ],
+                features: [
+                    "Pencatatan konsumsi air harian ke server",
+                    "Pengingat minum otomatis via local notifications",
+                    "Target hidrasi harian yang dapat dikustomisasi",
+                    "Riwayat konsumsi & grafik progress hidrasi",
+                    "Backend Laravel dengan REST API & autentikasi",
+                    "Database MySQL untuk penyimpanan data user",
+                ],
+                gallery: [
+                    "assets/img/airsana.png",
+                    "assets/img/airsana1.png",
+                    "assets/img/airsana2.png",
+                    "assets/img/airsana3.png",
+                ],
+                stats: [
+                    { n: "6", l: "Tech Stack" },
+                    { n: "6", l: "Key Features" },
+                    { n: "2", l: "Months Build" },
+                    { n: "2", l: "Platforms" },
+                ]
+            },
+            3: {
+                title: "Laundrify",
+                category: "UI Frontend",
+                year: "2025",
+                status: "Completed",
+                client: "Revou Project",
+                duration: "1 Month",
+                role: "Frontend Developer",
+                description: "Laundrify adalah website company profile yang responsif untuk layanan laundry. Fokus utama proyek ini adalah membangun antarmuka yang modern, terstruktur, dan sesuai dengan identitas branding bisnis.",
+                descShort: "A modern, responsive, and user-friendly company profile website.",
+                image: "assets/img/laundrify.png",
+                catKey: "ui",
+                github: "#",
+                tech: [
+                    { name: "HTML5", icon: "🔶" }, { name: "CSS3", icon: "🔷" }, { name: "JavaScript", icon: "🟡" },
+                ],
+                features: [
+                    "Antarmuka responsif untuk mobile dan desktop",
+                    "Struktur halaman informatif dan profesional",
+                    "Interaksi elemen yang mulus",
+                ],
+                gallery: [
+                    "assets/img/laundrify.png"
+                ],
+                stats: [
+                    { n: "3", l: "Tech Stack" }, { n: "3", l: "Key Features" }, { n: "1", l: "Month Build" }, { n: "100%", l: "Vanilla JS" }
+                ]
+            },
+            4: {
+                title: "Billiard Surabaya",
+                category: "Mobile Directory",
+                year: "2026",
+                status: "Completed",
+                client: "Personal Project",
+                duration: "1 Month",
+                role: "Mobile Developer",
+                description: "Aplikasi mobile berbasis lokasi yang memuat direktori 15 tempat billiard terdekat di sekitar wilayah Universitas Airlangga. Dibangun menggunakan Flutter dan Firebase untuk manajemen data realtime di cloud.",
+                descShort: "A Flutter-based location directory app powered by Firebase.",
+                image: "assets/img/billiard.png",
+                catKey: "mobile",
+                github: "https://github.com/Alvin831/CLoud2.git",
+                tech: [
+                    { name: "Flutter", icon: "🐦" }, { name: "Dart", icon: "🎯" }, { name: "Firebase", icon: "🔥" },
+                ],
+                features: [
+                    "Direktori 15 lokasi billiard terkurasi",
+                    "Integrasi data cloud menggunakan Firebase",
+                    "Pencarian lokasi berbasis area kampus",
+                ],
+                gallery: [
+                    "assets/img/billiard.png"
+                ],
+                stats: [
+                    { n: "3", l: "Tech Stack" }, { n: "15", l: "Locations" }, { n: "1", l: "Month Build" }, { n: "Cloud", l: "Backend" }
+                ]
+            },
+            5: {
+                title: "Predictive ML & Deep Learning",
+                category: "Data Science & AI",
+                year: "2025",
+                status: "Completed",
+                client: "Academic Research",
+                duration: "3 Months",
+                role: "AI/ML Engineer",
+                description: "Kumpulan proyek AI yang berfokus pada pembangunan dan evaluasi model arsitektur machine learning dan deep learning. Melibatkan pemrosesan data sekuensial (LSTM), klasifikasi gambar (AlexNet), pemodelan NLP (LDA), serta regresi prediktif menggunakan metode ensemble.",
+                descShort: "Advanced predictive modeling and deep learning architectures.",
+                image: "assets/img/data-ml.png",
+                catKey: "data",
+                github: "#",
+                tech: [
+                    { name: "Python", icon: "🐍" }, { name: "LSTM", icon: "🧠" }, { name: "XGBoost", icon: "📈" }, { name: "NLP (LDA)", icon: "📚" },
+                ],
+                features: [
+                    "Arsitektur Deep Learning untuk gambar dan data sekuensial",
+                    "Model regresi prediktif dengan akurasi tinggi",
+                    "Pemodelan topik teks menggunakan Latent Dirichlet Allocation",
+                    "Evaluasi komparatif algoritma klasifikasi mandiri",
+                ],
+                gallery: [
+                    "assets/img/data-ml.png"
+                ],
+                stats: [
+                    { n: "4+", l: "Algorithms" }, { n: "Python", l: "Core Env" }, { n: "High", l: "Accuracy" }, { n: "3", l: "Months" }
+                ]
+            }
+        };
 
-    // Nav status
-    document.getElementById('navStatus').textContent = p.category;
+        /* ══════════════════════════════════
+           CATEGORY ACCENT
+        ══════════════════════════════════ */
+        const catAccent = {
+            web: "#00d9ff",
+            ui: "#ff3366",
+            mobile: "#a855f7",
+            cloud: "#22c55e"
+        };
 
-    // Hero
-    const heroBg = document.getElementById('heroBgImg');
-    heroBg.src = p.image;
-    document.getElementById('heroCategory').textContent = `0${parseInt(id)+1} — ${p.category}`;
-    document.getElementById('heroTitle').innerHTML = `${p.title.split(' ')[0]} <span>${p.title.split(' ').slice(1).join(' ')}</span>`;
+        /* ══════════════════════════════════
+           POPULATE
+        ══════════════════════════════════ */
+        function init() {
+            const id = new URLSearchParams(location.search).get('id') || '0';
+            const p = projects[id];
+            if (!p) { location.href = 'index.html#portfolio'; return; }
 
-    const metaRow = document.getElementById('heroMeta');
-    const pills = [
-        {text: p.year, cls:'accent'},
-        {text: p.status, cls:'accent2'},
-        {text: p.role, cls:''},
-        {text: p.duration, cls:''},
-    ];
-    metaRow.innerHTML = pills.map(({text,cls})=>`<span class="pill ${cls}">${text}</span>`).join('');
+            const accent = catAccent[p.catKey] || '#00d9ff';
+            document.documentElement.style.setProperty('--accent', accent);
 
-    // Stats
-    document.getElementById('statsRow').innerHTML = p.stats.map(s=>`
+            document.title = `${p.title} — Muhammad Farid`;
+
+            // Nav status
+            document.getElementById('navStatus').textContent = p.category;
+
+            // Hero
+            const heroBg = document.getElementById('heroBgImg');
+            heroBg.src = p.image;
+            document.getElementById('heroCategory').textContent = `0${parseInt(id) + 1} — ${p.category}`;
+            document.getElementById('heroTitle').innerHTML = `${p.title.split(' ')[0]} <span>${p.title.split(' ').slice(1).join(' ')}</span>`;
+
+            const metaRow = document.getElementById('heroMeta');
+            const pills = [
+                { text: p.year, cls: 'accent' },
+                { text: p.status, cls: 'accent2' },
+                { text: p.role, cls: '' },
+                { text: p.duration, cls: '' },
+            ];
+            metaRow.innerHTML = pills.map(({ text, cls }) => `<span class="pill ${cls}">${text}</span>`).join('');
+
+            // Stats
+            document.getElementById('statsRow').innerHTML = p.stats.map(s => `
         <div class="stat-cell">
             <div class="stat-n">${s.n}</div>
             <div class="stat-l">${s.l}</div>
         </div>
     `).join('');
 
-    // Description
-    document.getElementById('descBig').textContent = p.descShort;
-    document.getElementById('descBody').textContent = p.description;
+            // Description
+            document.getElementById('descBig').textContent = p.descShort;
+            document.getElementById('descBody').textContent = p.description;
 
-    // Tech
-    document.getElementById('techGrid').innerHTML = p.tech.map(t=>`
+            // GitHub Button
+            const ghBtn = document.getElementById('githubBtn');
+            if (p.github) {
+                ghBtn.style.display = 'inline-flex';
+                ghBtn.href = p.github;
+            } else {
+                ghBtn.style.display = 'none';
+            }
+
+            // Tech
+            document.getElementById('techGrid').innerHTML = p.tech.map(t => `
         <div class="tech-item">
             <span class="tech-icon">${t.icon}</span>
             ${t.name}
         </div>
     `).join('');
 
-    // Features
-    document.getElementById('featuresList').innerHTML = p.features.map((f,i)=>`
+            // Features
+            document.getElementById('featuresList').innerHTML = p.features.map((f, i) => `
         <div class="feature-item">
-            <span class="feature-num">0${i+1}</span>
+            <span class="feature-num">0${i + 1}</span>
             <div class="feature-check">
                 <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M2 6l3 3 5-5"/>
@@ -889,92 +1317,126 @@ function init(){
         </div>
     `).join('');
 
-    // Gallery
-    const grid = document.getElementById('galleryGrid');
-    grid.classList.add(`count-${Math.min(p.gallery.length,6)}`);
-    grid.innerHTML = p.gallery.slice(0,6).map((src,i)=>`
-        <div class="gallery-item" onclick="openLightbox('${src}')">
-            <img src="${src}" alt="Screenshot ${i+1}" loading="lazy"
-                 onerror="this.parentElement.style.background='#1a1a2e'; this.style.display='none'">
-            <div class="gallery-overlay">
-                <span class="gallery-caption">Screenshot ${i+1}</span>
+            // Gallery Showcase
+            const mainGallery = document.getElementById('galleryMain');
+            const thumbGallery = document.getElementById('galleryThumbs');
+
+            if (p.gallery.length > 0) {
+                window.setMainImage = (src, index) => {
+                    mainGallery.innerHTML = `
+                <img src="${src}" alt="Main Screenshot" onclick="openLightbox('${src}')">
+                <div class="gallery-zoom-icon">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"/>
+                    </svg>
+                </div>
+            `;
+                    document.querySelectorAll('.gallery-thumb').forEach((el, i) => {
+                        if (i === index) el.classList.add('active');
+                        else el.classList.remove('active');
+                    });
+
+                    // Apply cursor tracking specifically for the new injected element
+                    const el = mainGallery.querySelector('img');
+                    const ring = document.getElementById('cursorRing');
+                    const cur = document.getElementById('cursorDot');
+                    if (el && ring && cur) {
+                        el.addEventListener('mouseenter', () => {
+                            cur.style.width = '14px'; cur.style.height = '14px';
+                            ring.style.width = '56px'; ring.style.height = '56px';
+                            ring.style.opacity = '0.6';
+                        });
+                        el.addEventListener('mouseleave', () => {
+                            cur.style.width = '8px'; cur.style.height = '8px';
+                            ring.style.width = '36px'; ring.style.height = '36px';
+                            ring.style.opacity = '1';
+                        });
+                    }
+                };
+
+                thumbGallery.innerHTML = p.gallery.map((src, i) => `
+            <div class="gallery-thumb ${i === 0 ? 'active' : ''}" onclick="setMainImage('${src}', ${i})">
+                <img src="${src}" alt="Thumb ${i + 1}">
             </div>
-        </div>
-    `).join('');
-}
+        `).join('');
 
-/* ══════════════════════════════════
-   LIGHTBOX
-══════════════════════════════════ */
-function openLightbox(src){
-    document.getElementById('lightboxImg').src = src;
-    document.getElementById('lightbox').classList.add('open');
-    document.body.style.overflow = 'hidden';
-}
-function closeLightbox(){
-    document.getElementById('lightbox').classList.remove('open');
-    document.body.style.overflow = '';
-}
-document.getElementById('lightbox').addEventListener('click',function(e){
-    if(e.target===this) closeLightbox();
-});
-document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeLightbox(); });
+                setMainImage(p.gallery[0], 0);
+            }
+        }
 
-/* ══════════════════════════════════
-   SCROLL REVEAL
-══════════════════════════════════ */
-function checkReveal(){
-    document.querySelectorAll('.block').forEach(el=>{
-        if(el.getBoundingClientRect().top < window.innerHeight * 0.88)
-            el.classList.add('visible');
-    });
-}
-window.addEventListener('scroll', checkReveal, {passive:true});
+        /* ══════════════════════════════════
+           LIGHTBOX
+        ══════════════════════════════════ */
+        function openLightbox(src) {
+            document.getElementById('lightboxImg').src = src;
+            document.getElementById('lightbox').classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('open');
+            document.body.style.overflow = '';
+        }
+        document.getElementById('lightbox').addEventListener('click', function (e) {
+            if (e.target === this) closeLightbox();
+        });
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
 
-/* ══════════════════════════════════
-   SCROLL PROGRESS
-══════════════════════════════════ */
-window.addEventListener('scroll',()=>{
-    const pct = window.scrollY / (document.body.scrollHeight - window.innerHeight) * 100;
-    document.getElementById('scrollProgress').style.width = pct + '%';
-},{passive:true});
+        /* ══════════════════════════════════
+           SCROLL REVEAL
+        ══════════════════════════════════ */
+        function checkReveal() {
+            document.querySelectorAll('.block').forEach(el => {
+                if (el.getBoundingClientRect().top < window.innerHeight * 0.88)
+                    el.classList.add('visible');
+            });
+        }
+        window.addEventListener('scroll', checkReveal, { passive: true });
 
-/* ══════════════════════════════════
-   CUSTOM CURSOR
-══════════════════════════════════ */
-const cur  = document.getElementById('cursor');
-const ring = document.getElementById('cursorRing');
-let mx=0,my=0,rx=0,ry=0;
-document.addEventListener('mousemove',e=>{
-    mx=e.clientX; my=e.clientY;
-    cur.style.transform  = `translate(${mx-4}px,${my-4}px)`;
-});
-(function animRing(){
-    rx += (mx-rx)*0.12;
-    ry += (my-ry)*0.12;
-    ring.style.transform = `translate(${rx-18}px,${ry-18}px)`;
-    requestAnimationFrame(animRing);
-})();
-document.querySelectorAll('a,button,.gallery-item,.tech-item').forEach(el=>{
-    el.addEventListener('mouseenter',()=>{
-        cur.style.width='14px'; cur.style.height='14px';
-        ring.style.width='56px'; ring.style.height='56px';
-        ring.style.opacity='0.6';
-    });
-    el.addEventListener('mouseleave',()=>{
-        cur.style.width='8px'; cur.style.height='8px';
-        ring.style.width='36px'; ring.style.height='36px';
-        ring.style.opacity='1';
-    });
-});
+        /* ══════════════════════════════════
+           SCROLL PROGRESS
+        ══════════════════════════════════ */
+        window.addEventListener('scroll', () => {
+            const pct = window.scrollY / (document.body.scrollHeight - window.innerHeight) * 100;
+            document.getElementById('scrollProgress').style.width = pct + '%';
+        }, { passive: true });
 
-/* ══════════════════════════════════
-   INIT
-══════════════════════════════════ */
-document.addEventListener('DOMContentLoaded',()=>{
-    init();
-    setTimeout(checkReveal, 200);
-});
-</script>
+        /* ══════════════════════════════════
+           CUSTOM CURSOR
+        ══════════════════════════════════ */
+        const cur = document.getElementById('cursor');
+        const ring = document.getElementById('cursorRing');
+        let mx = 0, my = 0, rx = 0, ry = 0;
+        document.addEventListener('mousemove', e => {
+            mx = e.clientX; my = e.clientY;
+            cur.style.transform = `translate(${mx - 4}px,${my - 4}px)`;
+        });
+        (function animRing() {
+            rx += (mx - rx) * 0.12;
+            ry += (my - ry) * 0.12;
+            ring.style.transform = `translate(${rx - 18}px,${ry - 18}px)`;
+            requestAnimationFrame(animRing);
+        })();
+        document.querySelectorAll('a,button,.gallery-item,.tech-item').forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                cur.style.width = '14px'; cur.style.height = '14px';
+                ring.style.width = '56px'; ring.style.height = '56px';
+                ring.style.opacity = '0.6';
+            });
+            el.addEventListener('mouseleave', () => {
+                cur.style.width = '8px'; cur.style.height = '8px';
+                ring.style.width = '36px'; ring.style.height = '36px';
+                ring.style.opacity = '1';
+            });
+        });
+
+        /* ══════════════════════════════════
+           INIT
+        ══════════════════════════════════ */
+        document.addEventListener('DOMContentLoaded', () => {
+            init();
+            setTimeout(checkReveal, 200);
+        });
+    </script>
 </body>
+
 </html>
