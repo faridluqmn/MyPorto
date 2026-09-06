@@ -520,17 +520,24 @@
 
         .portfolio-image {
             width: 100%;
-            height: 220px;
-            background: var(--muted);
+            aspect-ratio: 16 / 10;
+            height: auto;
+            min-height: 200px;
+            background: radial-gradient(circle at center, rgba(255, 255, 255, 0.04) 0%, rgba(0, 0, 0, 0.5) 100%), #0c0d15;
             overflow: hidden;
             position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
         .portfolio-image img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transition: transform 0.5s ease;
+            object-position: center center;
+            display: block;
+            transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
         }
 
         .portfolio-item:hover .portfolio-image img {
@@ -1415,14 +1422,14 @@
                 image: "assets/img/billiard.png"
             },
             {
-                title: "Predictive ML & Deep Learning",
-                category: "Data Science & AI",
+                title: "E-Commerce Topic Modeling",
+                category: "NLP & Data Science",
                 catKey: "data",
                 catIcon: "🧠",
                 year: "2025",
-                description: "Implementasi model Machine Learning dan Deep Learning (LSTM, AlexNet, XGBoost, LightGBM) untuk prediksi regresi, analisis data sekuensial, dan klasifikasi gambar.",
-                tech: ["Python", "LSTM", "XGBoost", "Data Analysis"],
-                image: "assets/img/data-ml.png"
+                description: "Aplikasi topic modeling berbasis Python dan Streamlit untuk menganalisis keluhan pelanggan e-commerce secara otomatis menggunakan Gensim LDA, NLTK, grafik distribusi topik, dan Word Cloud.",
+                tech: ["Python", "Streamlit", "Gensim LDA", "NLTK", "Pandas", "WordCloud"],
+                image: "assets/img/lda.png"
             }
         ];
 

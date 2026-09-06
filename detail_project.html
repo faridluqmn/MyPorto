@@ -190,6 +190,7 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
+            object-position: center center;
             filter: brightness(0.25) saturate(0.8);
         }
 
@@ -543,12 +544,18 @@
             border: 1px solid var(--border);
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
             cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
         .gallery-main img {
             width: 100%;
             height: 100%;
+            max-width: 100%;
+            max-height: 100%;
             object-fit: contain;
+            object-position: center center;
             transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
         }
 
@@ -614,6 +621,7 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
+            object-position: center center;
         }
 
         .gallery-thumb:hover {
@@ -1058,6 +1066,8 @@
                     "assets/img/souvstud-galery3.png",
                     "assets/img/souvstud-galery4.png",
                     "assets/img/souvstud-galery5.png",
+                    "assets/img/souvstud-galery-admin.png",
+                    "assets/img/souvstud-galery-admin1.png",
                 ],
                 stats: [
                     { n: "6+", l: "Tech Stack" },
@@ -1169,7 +1179,12 @@
                     "Interaksi elemen yang mulus",
                 ],
                 gallery: [
-                    "assets/img/laundrify.png"
+                    "assets/img/laundrify.png",
+                    "assets/img/laundrify1.png",
+                    "assets/img/laundrify2.png",
+                    "assets/img/laundrify3.png",
+                    "assets/img/laundrify4.png",
+                    "assets/img/laundrify5.png",
                 ],
                 stats: [
                     { n: "3", l: "Tech Stack" }, { n: "3", l: "Key Features" }, { n: "1", l: "Month Build" }, { n: "100%", l: "Vanilla JS" }
@@ -1204,32 +1219,46 @@
                 ]
             },
             5: {
-                title: "Predictive ML & Deep Learning",
-                category: "Data Science & AI",
+                title: "E-Commerce Topic Modeling",
+                category: "NLP & Data Science",
                 year: "2025",
                 status: "Completed",
-                client: "Academic Research",
-                duration: "3 Months",
-                role: "AI/ML Engineer",
-                description: "Kumpulan proyek AI yang berfokus pada pembangunan dan evaluasi model arsitektur machine learning dan deep learning. Melibatkan pemrosesan data sekuensial (LSTM), klasifikasi gambar (AlexNet), pemodelan NLP (LDA), serta regresi prediktif menggunakan metode ensemble.",
-                descShort: "Advanced predictive modeling and deep learning architectures.",
-                image: "assets/img/data-ml.png",
+                client: "Customer Support Analytics",
+                duration: "1 Month",
+                role: "NLP / AI Engineer",
+                description: "Proyek ini adalah aplikasi analisis teks untuk mengidentifikasi tema utama dari keluhan pelanggan e-commerce secara otomatis. Sistem menggunakan metode Latent Dirichlet Allocation (LDA), yaitu teknik unsupervised learning yang dapat menemukan topik tersembunyi dalam kumpulan teks tanpa membutuhkan label manual.\n\nData tiket pelanggan diproses melalui tahapan komprehensif: case folding, pembersihan URL dan simbol, tokenisasi, penghapusan stopword, serta lemmatisasi. Selanjutnya, teks diubah menjadi representasi Bag-of-Words dan digunakan untuk melatih model Gensim LDA. Hasil analisis disajikan dalam dashboard interaktif berbasis Streamlit berupa topik dominan setiap keluhan, kata kunci tiap topik, grafik distribusi topik, dan word cloud untuk membantu mengidentifikasi pola masalah pelanggan serta mendukung proses evaluasi layanan.",
+                descShort: "Membangun aplikasi topic modeling berbasis Python dan Streamlit untuk menganalisis keluhan pelanggan e-commerce secara otomatis menggunakan Gensim LDA.",
+                image: "assets/img/lda.png",
                 catKey: "data",
                 github: "#",
                 tech: [
-                    { name: "Python", icon: "🐍" }, { name: "LSTM", icon: "🧠" }, { name: "XGBoost", icon: "📈" }, { name: "NLP (LDA)", icon: "📚" },
+                    { name: "Python", icon: "🐍" },
+                    { name: "Streamlit", icon: "🎈" },
+                    { name: "Gensim (LDA)", icon: "🔬" },
+                    { name: "NLTK", icon: "📚" },
+                    { name: "Pandas", icon: "🐼" },
+                    { name: "Matplotlib & WordCloud", icon: "📊" }
                 ],
                 features: [
-                    "Arsitektur Deep Learning untuk gambar dan data sekuensial",
-                    "Model regresi prediktif dengan akurasi tinggi",
-                    "Pemodelan topik teks menggunakan Latent Dirichlet Allocation",
-                    "Evaluasi komparatif algoritma klasifikasi mandiri",
+                    "Pipeline NLP preprocessing: Case folding, cleaning URL/simbol, tokenisasi, stopword removal, dan lemmatisasi via NLTK",
+                    "Representasi teks berbasis Bag-of-Words (BoW) & dictionary Gensim",
+                    "Pemodelan topik tanpa label (unsupervised) dengan Latent Dirichlet Allocation (LDA) untuk menemukan 5 tema utama tiket support",
+                    "Dashboard interaktif Streamlit untuk eksplorasi hasil, topik dominan tiap keluhan, dan kata kunci topik",
+                    "Visualisasi interaktif berupa grafik distribusi topik dan Word Cloud",
+                    "Mendukung evaluasi layanan dan analisis akar permasalahan pelanggan e-commerce"
                 ],
                 gallery: [
-                    "assets/img/data-ml.png"
+                    "assets/img/lda.png",
+                    "assets/img/lda1.png",
+                    "assets/img/lda2.png",
+                    "assets/img/lda3.png",
+                    "assets/img/lda4.png"
                 ],
                 stats: [
-                    { n: "4+", l: "Algorithms" }, { n: "Python", l: "Core Env" }, { n: "High", l: "Accuracy" }, { n: "3", l: "Months" }
+                    { n: "5", l: "Main Topics" },
+                    { n: "LDA", l: "Algorithm" },
+                    { n: "NLTK", l: "NLP Pipeline" },
+                    { n: "Streamlit", l: "Interactive UI" }
                 ]
             }
         };
@@ -1241,7 +1270,8 @@
             web: "#00d9ff",
             ui: "#ff3366",
             mobile: "#a855f7",
-            cloud: "#22c55e"
+            cloud: "#22c55e",
+            data: "#22c55e"
         };
 
         /* ══════════════════════════════════
