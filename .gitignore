@@ -1,0 +1,12 @@
+# Large media files (exceeding GitHub limit)
+assets/video/
+*.mp4
+*.mov
+*.avi
+*.mkv
+
+# OS / Editor temporary files
+.DS_Store
+Thumbs.db
+*.swp
+*.tmp

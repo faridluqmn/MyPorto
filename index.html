@@ -676,6 +676,214 @@
             display: none;
         }
 
+        /* Video Preview Trigger on Portfolio Cards */
+        .video-preview-trigger {
+            position: absolute;
+            bottom: 12px;
+            right: 12px;
+            background: rgba(10, 10, 18, 0.85);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            padding: 6px 13px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            z-index: 5;
+            transition: all 0.3s cubic-bezier(0.34, 1.2, 0.64, 1);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+        }
+
+        .video-preview-trigger svg {
+            color: var(--card-accent, var(--accent));
+            transition: transform 0.2s ease;
+        }
+
+        .video-preview-trigger:hover {
+            background: var(--card-accent, var(--accent));
+            color: #000;
+            border-color: transparent;
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+        }
+
+        .video-preview-trigger:hover svg {
+            color: #000;
+            transform: scale(1.15);
+        }
+
+        /* Video Modal Styles */
+        .video-modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.88);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .video-modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .video-modal-container {
+            width: 100%;
+            max-width: 900px;
+            background: #101018;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 51, 102, 0.2);
+            transform: scale(0.94) translateY(20px);
+            transition: transform 0.35s cubic-bezier(0.34, 1.2, 0.64, 1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .video-modal-overlay.active .video-modal-container {
+            transform: scale(1) translateY(0);
+        }
+
+        .video-modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 24px;
+            background: rgba(255, 255, 255, 0.02);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .video-modal-title-group {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .video-modal-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--accent-secondary);
+            font-weight: 700;
+        }
+
+        .pulse-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: currentColor;
+            box-shadow: 0 0 8px currentColor;
+            animation: pulseDot 2s infinite ease-in-out;
+        }
+
+        @keyframes pulseDot {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.4); opacity: 0.6; }
+        }
+
+        .video-modal-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #fff;
+            margin: 0;
+        }
+
+        .video-modal-close {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #fff;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .video-modal-close:hover {
+            background: rgba(255, 51, 102, 0.2);
+            border-color: rgba(255, 51, 102, 0.4);
+            color: #ff3366;
+            transform: rotate(90deg);
+        }
+
+        .video-modal-body {
+            position: relative;
+            padding: 0;
+            background: #000;
+        }
+
+        .video-modal-player-box {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background: #000;
+        }
+
+        .video-modal-player-box video {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: contain;
+            outline: none;
+        }
+
+        .video-modal-footer {
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(255, 255, 255, 0.02);
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .video-modal-hint {
+            font-size: 13px;
+            color: var(--secondary);
+            margin: 0;
+        }
+
+        @media (max-width: 640px) {
+            .video-modal-container {
+                border-radius: 16px;
+            }
+            .video-modal-header {
+                padding: 14px 18px;
+            }
+            .video-modal-title {
+                font-size: 1.1rem;
+            }
+            .video-modal-footer {
+                padding: 14px 18px;
+                flex-direction: column;
+                align-items: stretch;
+                text-align: center;
+            }
+            .video-modal-footer .btn-primary {
+                justify-content: center;
+            }
+        }
+
         /* =====================
            ABOUT SECTION
         ===================== */
@@ -1344,6 +1552,52 @@
 
     </div><!-- end .createnix-portfolio -->
 
+    <!-- Video Preview Modal -->
+    <div class="video-modal-overlay" id="videoModal" onclick="handleVideoModalBackdrop(event)">
+        <div class="video-modal-container">
+            <div class="video-modal-header">
+                <div class="video-modal-title-group">
+                    <span class="video-modal-badge">
+                        <span class="pulse-dot"></span> UI & Interactive Walkthrough
+                    </span>
+                    <h3 class="video-modal-title" id="videoModalTitle">Souvenir Studio</h3>
+                </div>
+                <button class="video-modal-close" onclick="closeVideoModal()" aria-label="Close modal">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="video-modal-body">
+                <div class="video-modal-player-box" id="videoModalPlayerBox">
+                    <video id="videoModalPlayer" controls playsinline preload="metadata">
+                        <source src="" type="video/mp4">
+                        Browser Anda tidak mendukung pemutaran video HTML5.
+                    </video>
+                </div>
+            </div>
+            <div class="video-modal-footer">
+                <p class="video-modal-hint">💡 Klik tombol di samping untuk melihat spesifikasi, galeri foto, dan detail teknis.</p>
+                <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+                    <a href="#" id="videoModalGdriveBtn" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="display: none; padding: 10px 18px; font-size: 13px; text-decoration: none;">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14.5v-9l6 4.5-6 4.5z"/>
+                        </svg>
+                        Buka di Google Drive
+                    </a>
+                    <a href="#" id="videoModalDetailBtn" class="btn-primary" style="padding: 10px 22px; font-size: 13px; text-decoration: none;">
+                        Lihat Detail Proyek
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script>
         /* ============================================================
            PARTICLES
@@ -1379,7 +1633,8 @@
                 year: "2024",
                 description: "Platform marketplace berbasis web yang berfokus pada penjualan souvenir. Menghubungkan penjual dan pembeli dengan tampilan modern, transaksi yang aman, serta fitur pengelolaan produk yang mudah.",
                 tech: ["HTML", "CSS", "JavaScript", "Laravel", "MySQL", "REST API"],
-                image: "assets/img/souvstud-galery.png"
+                image: "assets/img/souvstud-galery.png",
+                video: "https://drive.google.com/file/d/1NV52gfKyXlgFpK4BKzkKZ17O5wSmtkQ0/view?usp=sharing"
             },
             {
                 title: "Souvenir Studio",
@@ -1389,7 +1644,8 @@
                 year: "2024",
                 description: "Platform marketplace souvenir dengan fokus pada UI/UX. Menggunakan HTML, CSS, dan JavaScript murni dengan desain modern, navigasi intuitif, dan pengalaman pengguna yang interaktif dan responsif.",
                 tech: ["HTML", "CSS", "JavaScript"],
-                image: "assets/img/uisouvstud-galery.png"
+                image: "assets/img/uisouvstud-galery.png",
+                video: "https://drive.google.com/file/d/1RhziT0hYboXDXkrjRCxv2El7oRXP40Le/view?usp=sharing"
             },
             {
                 title: "Airsana Water Reminder",
@@ -1419,7 +1675,8 @@
                 year: "2026",
                 description: "Aplikasi direktori berbasis lokasi untuk menemukan 15 tempat billiard terdekat di sekitar Universitas Airlangga, terintegrasi dengan backend cloud Firebase.",
                 tech: ["Flutter", "Firebase", "Cloud Storage"],
-                image: "assets/img/billiard.png"
+                image: "assets/img/bs-cover.png",
+                video: "https://drive.google.com/file/d/1p5yinhKybaM_VUJhMFLcms9SZV4Ek-Nd/view?usp=sharing"
             },
             {
                 title: "E-Commerce Topic Modeling",
@@ -1459,6 +1716,14 @@
                     <span class="cat-icon">${item.catIcon}</span>
                     ${item.category}
                 </div>
+                ${item.video ? `
+                <button class="video-preview-trigger" onclick="event.stopPropagation(); openVideoModal('${item.title}', '${item.video}', ${portfolioData.indexOf(item)})" title="Preview Video">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                        <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                    </svg>
+                    <span>Preview Video</span>
+                </button>
+                ` : ''}
             </div>
             <div class="portfolio-content">
                 <div class="portfolio-meta">
@@ -1481,6 +1746,91 @@
         function viewProject(id) {
             window.location.href = `detail_project.html?id=${id}`;
         }
+
+        /* ============================================================
+           VIDEO MODAL & EMBED HELPER
+        ============================================================ */
+        function getEmbedVideoInfo(url) {
+            if (!url) return null;
+            const driveMatch = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+            if (driveMatch && driveMatch[1]) {
+                const fileId = driveMatch[1];
+                return {
+                    isIframe: true,
+                    embedUrl: `https://drive.google.com/file/d/${fileId}/preview`,
+                    directUrl: `https://drive.google.com/file/d/${fileId}/view?usp=sharing`,
+                    type: 'gdrive'
+                };
+            }
+            return {
+                isIframe: false,
+                embedUrl: url,
+                directUrl: url,
+                type: 'direct'
+            };
+        }
+
+        function openVideoModal(title, videoSrc, projectId) {
+            const modal = document.getElementById('videoModal');
+            const playerBox = document.getElementById('videoModalPlayerBox');
+            const titleEl = document.getElementById('videoModalTitle');
+            const detailBtn = document.getElementById('videoModalDetailBtn');
+            const gdriveBtn = document.getElementById('videoModalGdriveBtn');
+
+            titleEl.textContent = `${title} — Video Walkthrough`;
+            detailBtn.href = `detail_project.html?id=${projectId}`;
+
+            const info = getEmbedVideoInfo(videoSrc);
+            if (!info) return;
+
+            if (info.isIframe) {
+                playerBox.innerHTML = `
+                    <iframe src="${info.embedUrl}" 
+                            class="video-iframe" 
+                            allow="autoplay; fullscreen" 
+                            allowfullscreen 
+                            style="width: 100%; height: 100%; border: 0; display: block; position: absolute; inset: 0;"></iframe>
+                `;
+                if (gdriveBtn) {
+                    gdriveBtn.href = info.directUrl;
+                    gdriveBtn.style.display = 'inline-flex';
+                }
+            } else {
+                playerBox.innerHTML = `
+                    <video id="videoModalPlayer" controls autoplay playsinline preload="metadata" style="width: 100%; height: 100%; display: block; object-fit: contain;">
+                        <source src="${info.embedUrl}" type="video/mp4">
+                        Browser Anda tidak mendukung pemutaran video HTML5.
+                    </video>
+                `;
+                if (gdriveBtn) gdriveBtn.style.display = 'none';
+            }
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeVideoModal() {
+            const modal = document.getElementById('videoModal');
+            const playerBox = document.getElementById('videoModalPlayerBox');
+            if (!modal) return;
+            modal.classList.remove('active');
+            document.body.style.overflow = '';
+            if (playerBox) {
+                playerBox.innerHTML = '';
+            }
+        }
+
+        function handleVideoModalBackdrop(e) {
+            if (e.target.id === 'videoModal') {
+                closeVideoModal();
+            }
+        }
+
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') {
+                closeVideoModal();
+            }
+        });
 
         /* ============================================================
            FILTER TABS
