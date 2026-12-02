@@ -634,6 +634,223 @@
             box-shadow: 0 4px 15px rgba(0, 217, 255, 0.2);
         }
 
+        /* ─── GALLERY VIDEO THUMB & EMBED ─── */
+        .gallery-thumb.video-thumb {
+            position: relative;
+        }
+
+        .thumb-video-badge {
+            position: absolute;
+            top: 6px;
+            left: 6px;
+            background: rgba(0, 0, 0, 0.85);
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            font-size: 10px;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            z-index: 2;
+            pointer-events: none;
+            backdrop-filter: blur(4px);
+        }
+
+        .gallery-video-container {
+            width: 100%;
+            height: 100%;
+            min-height: 460px;
+            background: #000;
+            border-radius: 14px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .gallery-video-player {
+            width: 100%;
+            height: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            outline: none;
+        }
+
+        .gallery-video-iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            position: absolute;
+            inset: 0;
+        }
+
+        .video-gdrive-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--accent);
+            background: rgba(0, 217, 255, 0.08);
+            border: 1px solid rgba(0, 217, 255, 0.28);
+            padding: 6px 14px;
+            border-radius: 20px;
+            text-decoration: none;
+            transition: all 0.25s ease;
+        }
+
+        .video-gdrive-btn:hover {
+            background: rgba(0, 217, 255, 0.18);
+            border-color: var(--accent);
+            transform: translateY(-1px);
+        }
+
+        /* ─── VIDEO PREVIEW SECTION ─── */
+        .video-preview-card {
+            background: var(--card);
+            border: 1px solid var(--border-bright);
+            border-radius: var(--radius);
+            padding: 32px;
+            position: relative;
+            overflow: hidden;
+            transition: border-color 0.3s ease;
+        }
+
+        .video-preview-card:hover {
+            border-color: rgba(255, 255, 255, 0.22);
+        }
+
+        .video-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 22px;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .video-header-info {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .video-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            color: var(--accent);
+            text-transform: uppercase;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 5px 12px;
+            border-radius: 30px;
+            width: fit-content;
+        }
+
+        .pulse-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 10px var(--accent);
+            animation: pulseDot 2s infinite ease-in-out;
+        }
+
+        @keyframes pulseDot {
+
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+
+            50% {
+                transform: scale(1.4);
+                opacity: 0.5;
+            }
+        }
+
+        .video-title {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-top: 4px;
+        }
+
+        .video-quality-tag {
+            font-size: 12px;
+            font-weight: 600;
+            color: #fff;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.05));
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 6px 14px;
+            border-radius: 20px;
+            align-self: flex-start;
+        }
+
+        .video-player-wrapper {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background: #000;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border-bright);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+        }
+
+        .video-ambient-glow {
+            position: absolute;
+            inset: -20px;
+            background: radial-gradient(circle at 50% 50%, var(--accent), transparent 70%);
+            opacity: 0.15;
+            filter: blur(40px);
+            pointer-events: none;
+            z-index: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .video-player-wrapper:hover .video-ambient-glow {
+            opacity: 0.28;
+        }
+
+        .video-element {
+            width: 100%;
+            height: 100%;
+            display: block;
+            position: relative;
+            z-index: 1;
+            background: #000;
+            object-fit: contain;
+            border-radius: 12px;
+            outline: none;
+        }
+
+        .video-caption {
+            margin-top: 18px;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            .video-preview-card {
+                padding: 20px;
+            }
+
+            .video-title {
+                font-size: 1.25rem;
+            }
+        }
+
         /* ─── LIGHTBOX ─── */
         .lightbox {
             position: fixed;
@@ -956,14 +1173,24 @@
                 <div class="desc-big" id="descBig"></div>
                 <div class="desc-body">
                     <div id="descBody" style="margin-bottom: 24px;"></div>
-                    <a href="#" id="githubBtn" target="_blank" class="btn btn-ghost"
-                        style="display: none; position: relative; z-index: 50; align-items: center; gap: 8px; width: fit-content; padding: 12px 24px; border-radius: 50px;">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                            <path
-                                d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
-                        </svg>
-                        View Source Code
-                    </a>
+                    <div class="overview-actions"
+                        style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center;">
+                        <a href="#" id="githubBtn" target="_blank" class="btn btn-ghost"
+                            style="display: none; position: relative; z-index: 50; align-items: center; gap: 8px; width: fit-content; padding: 12px 24px; border-radius: 50px;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
+                            </svg>
+                            View Source Code
+                        </a>
+                        <a href="#videoBlock" id="videoBtn" class="btn btn-primary"
+                            style="display: none; position: relative; z-index: 50; align-items: center; gap: 8px; width: fit-content; padding: 12px 24px; border-radius: 50px;">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                            </svg>
+                            Watch Video Preview
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
@@ -978,6 +1205,40 @@
         <div class="block" id="featuresBlock">
             <div class="section-label">Key Features</div>
             <div class="features-grid" id="featuresList"></div>
+        </div>
+
+        <!-- Video Preview -->
+        <div class="block" id="videoBlock" style="display: none;">
+            <div class="section-label">Demo Video</div>
+            <div class="video-preview-card">
+                <div class="video-header">
+                    <div class="video-header-info">
+                        <span class="video-badge">
+                            <span class="pulse-dot"></span> UI & Interactive Walkthrough
+                        </span>
+                        <h3 class="video-title" id="videoTitle">Walkthrough Video</h3>
+                    </div>
+                    <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+                        <a href="#" id="videoGdriveLink" target="_blank" rel="noopener noreferrer" class="video-gdrive-btn" style="display: none;">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14.5v-9l6 4.5-6 4.5z"/>
+                            </svg>
+                            Buka di Google Drive
+                        </a>
+                        <span class="video-quality-tag">HD 1080p</span>
+                    </div>
+                </div>
+                <div class="video-player-wrapper" id="videoPlayerWrapper">
+                    <div class="video-ambient-glow"></div>
+                    <video id="projectVideo" controls playsinline preload="metadata" class="video-element">
+                        <source src="" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+                <p class="video-caption" id="videoCaption">
+                    Demonstrasi langsung antarmuka, alur navigasi, dan interaktivitas Souvenir Studio.
+                </p>
+            </div>
         </div>
 
         <!-- Gallery -->
@@ -1039,6 +1300,9 @@
                 description: "SouvStud adalah platform marketplace berbasis web yang berfokus pada penjualan souvenir. Sistem ini dirancang untuk menghubungkan penjual dan pembeli souvenir dalam satu tempat dengan tampilan modern, transaksi aman, serta fitur pengelolaan produk yang mudah digunakan.",
                 descShort: "A full-featured souvenir marketplace connecting buyers and sellers — built for scale, speed, and great UX.",
                 image: "assets/img/souvstud-galery.png",
+                video: "https://drive.google.com/file/d/1NV52gfKyXlgFpK4BKzkKZ17O5wSmtkQ0/view?usp=sharing",
+                videoTitle: "SouvStud Marketplace — System & Feature Walkthrough",
+                videoCaption: "Preview video demonstrasi platform marketplace SouvStud. Menampilkan alur transaksi, katalog produk, dashboard penjual dan admin, serta implementasi REST API dan backend Laravel.",
                 catKey: "web",
                 github: "https://github.com/faridluqmn/SouvStud.git",
                 tech: [
@@ -1087,6 +1351,9 @@
                 description: "SouvenirStudio adalah platform marketplace souvenir dengan fokus pada pengembangan antarmuka menggunakan HTML, CSS, dan JavaScript murni. Desain menekankan pada tampilan modern, navigasi intuitif, dan pengalaman pengguna yang interaktif serta responsif.",
                 descShort: "Pure HTML/CSS/JS UI — a pixel-perfect, responsive souvenir marketplace front-end with smooth interactions.",
                 image: "assets/img/uisouvstud-galery.png",
+                video: "https://drive.google.com/file/d/1RhziT0hYboXDXkrjRCxv2El7oRXP40Le/view?usp=sharing",
+                videoTitle: "Souvenir Studio — UI / UX Interactive Walkthrough",
+                videoCaption: "Demonstrasi video antarmuka Souvenir Studio yang dibangun dengan HTML, CSS, dan JavaScript murni. Menampilkan alur interaksi responsif, transisi halaman, dan tampilan katalog souvenir.",
                 catKey: "ui",
                 github: "#",
                 tech: [
@@ -1200,19 +1467,33 @@
                 role: "Mobile Developer",
                 description: "Aplikasi mobile berbasis lokasi yang memuat direktori 15 tempat billiard terdekat di sekitar wilayah Universitas Airlangga. Dibangun menggunakan Flutter dan Firebase untuk manajemen data realtime di cloud.",
                 descShort: "A Flutter-based location directory app powered by Firebase.",
-                image: "assets/img/billiard.png",
+                image: "assets/img/bs-cover.png",
+                video: "https://drive.google.com/file/d/1p5yinhKybaM_VUJhMFLcms9SZV4Ek-Nd/view?usp=sharing",
+                videoTitle: "Billiard Surabaya — Mobile App & Cloud Demo",
+                videoCaption: "Demonstrasi aplikasi mobile direktori Billiard Surabaya berbasis Flutter dan Firebase. Menampilkan pencarian 15 lokasi terdekat di sekitar kampus Unair, informasi detail tempat, serta integrasi realtime cloud.",
                 catKey: "mobile",
                 github: "https://github.com/Alvin831/CLoud2.git",
                 tech: [
                     { name: "Flutter", icon: "🐦" }, { name: "Dart", icon: "🎯" }, { name: "Firebase", icon: "🔥" },
                 ],
                 features: [
-                    "Direktori 15 lokasi billiard terkurasi",
-                    "Integrasi data cloud menggunakan Firebase",
-                    "Pencarian lokasi berbasis area kampus",
+                    "Direktori 15 lokasi billiard terkurasi di sekitar Unair",
+                    "Integrasi data cloud menggunakan Firebase & Cloud Storage",
+                    "Pencarian lokasi berbasis area kampus dan rute terdekat",
+                    "Informasi detail fasilitas, jam buka, dan kontak lokasi",
                 ],
                 gallery: [
-                    "assets/img/billiard.png"
+                    "assets/img/bs.jpg",
+                    "assets/img/bs1.jpg",
+                    "assets/img/bs2.jpg",
+                    "assets/img/bs3.jpg",
+                    "assets/img/bs4.jpg",
+                    "assets/img/bs5.jpg",
+                    "assets/img/bs6.jpg",
+                    "assets/img/bs7.jpg",
+                    "assets/img/bs8.jpg",
+                    "assets/img/bs9.jpg",
+                    "assets/img/bs10.jpg",
                 ],
                 stats: [
                     { n: "3", l: "Tech Stack" }, { n: "15", l: "Locations" }, { n: "1", l: "Month Build" }, { n: "Cloud", l: "Backend" }
@@ -1275,6 +1556,29 @@
         };
 
         /* ══════════════════════════════════
+           VIDEO EMBED HELPER
+        ══════════════════════════════════ */
+        function getEmbedVideoInfo(url) {
+            if (!url) return null;
+            const driveMatch = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+            if (driveMatch && driveMatch[1]) {
+                const fileId = driveMatch[1];
+                return {
+                    isIframe: true,
+                    embedUrl: `https://drive.google.com/file/d/${fileId}/preview`,
+                    directUrl: `https://drive.google.com/file/d/${fileId}/view?usp=sharing`,
+                    type: 'gdrive'
+                };
+            }
+            return {
+                isIframe: false,
+                embedUrl: url,
+                directUrl: url,
+                type: 'direct'
+            };
+        }
+
+        /* ══════════════════════════════════
            POPULATE
         ══════════════════════════════════ */
         function init() {
@@ -1319,11 +1623,69 @@
 
             // GitHub Button
             const ghBtn = document.getElementById('githubBtn');
-            if (p.github) {
+            if (p.github && p.github !== '#') {
                 ghBtn.style.display = 'inline-flex';
                 ghBtn.href = p.github;
             } else {
                 ghBtn.style.display = 'none';
+            }
+
+            // Video Preview Button & Block
+            const videoBtn = document.getElementById('videoBtn');
+            const videoBlock = document.getElementById('videoBlock');
+            const videoPlayerWrapper = document.getElementById('videoPlayerWrapper');
+            const videoTitle = document.getElementById('videoTitle');
+            const videoCaption = document.getElementById('videoCaption');
+            const videoGdriveLink = document.getElementById('videoGdriveLink');
+
+            if (p.video) {
+                const info = getEmbedVideoInfo(p.video);
+                if (videoBtn) {
+                    videoBtn.style.display = 'inline-flex';
+                    videoBtn.onclick = (e) => {
+                        e.preventDefault();
+                        videoBlock.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    };
+                }
+                if (videoBlock) {
+                    videoBlock.style.display = 'block';
+                    if (videoPlayerWrapper && info) {
+                        if (info.isIframe) {
+                            videoPlayerWrapper.innerHTML = `
+                                <div class="video-ambient-glow"></div>
+                                <iframe src="${info.embedUrl}" 
+                                        class="video-element" 
+                                        allow="autoplay; fullscreen" 
+                                        allowfullscreen 
+                                        style="width: 100%; height: 100%; border: 0; position: relative; z-index: 1;"></iframe>
+                            `;
+                            if (videoGdriveLink) {
+                                videoGdriveLink.href = info.directUrl;
+                                videoGdriveLink.style.display = 'inline-flex';
+                            }
+                        } else {
+                            videoPlayerWrapper.innerHTML = `
+                                <div class="video-ambient-glow"></div>
+                                <video id="projectVideo" controls playsinline preload="metadata" class="video-element" poster="${p.image || ''}">
+                                    <source src="${info.embedUrl}" type="video/mp4">
+                                    Your browser does not support the video tag.
+                                </video>
+                            `;
+                            if (videoGdriveLink) {
+                                videoGdriveLink.style.display = 'none';
+                            }
+                        }
+                    }
+                    if (videoTitle && p.videoTitle) {
+                        videoTitle.textContent = p.videoTitle;
+                    }
+                    if (videoCaption && p.videoCaption) {
+                        videoCaption.textContent = p.videoCaption;
+                    }
+                }
+            } else {
+                if (videoBtn) videoBtn.style.display = 'none';
+                if (videoBlock) videoBlock.style.display = 'none';
             }
 
             // Tech
@@ -1384,11 +1746,49 @@
                     }
                 };
 
-                thumbGallery.innerHTML = p.gallery.map((src, i) => `
+                window.setMainVideo = (videoSrc, index) => {
+                    const info = getEmbedVideoInfo(videoSrc);
+                    if (info && info.isIframe) {
+                        mainGallery.innerHTML = `
+                            <div class="gallery-video-container" style="position: relative; width: 100%; height: 100%;">
+                                <iframe src="${info.embedUrl}" 
+                                        class="gallery-video-iframe" 
+                                        allow="autoplay; fullscreen" 
+                                        allowfullscreen></iframe>
+                            </div>
+                        `;
+                    } else {
+                        mainGallery.innerHTML = `
+                            <div class="gallery-video-container">
+                                <video src="${videoSrc}" controls autoplay playsinline class="gallery-video-player" poster="${p.image}"></video>
+                            </div>
+                        `;
+                    }
+                    document.querySelectorAll('.gallery-thumb').forEach((el, i) => {
+                        if (i === index) el.classList.add('active');
+                        else el.classList.remove('active');
+                    });
+                };
+
+                let thumbsHtml = p.gallery.map((src, i) => `
             <div class="gallery-thumb ${i === 0 ? 'active' : ''}" onclick="setMainImage('${src}', ${i})">
                 <img src="${src}" alt="Thumb ${i + 1}">
             </div>
         `).join('');
+
+                if (p.video) {
+                    thumbsHtml += `
+            <div class="gallery-thumb video-thumb" onclick="setMainVideo('${p.video}', ${p.gallery.length})" title="Play Video Demo">
+                <div class="thumb-video-badge">
+                    <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                    Video
+                </div>
+                <img src="${p.image}" alt="Video Thumbnail">
+            </div>
+                    `;
+                }
+
+                thumbGallery.innerHTML = thumbsHtml;
 
                 setMainImage(p.gallery[0], 0);
             }
