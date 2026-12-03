@@ -26,6 +26,207 @@
             --font-body: 'DM Sans', sans-serif;
         }
 
+        :root[data-theme="light"] {
+            --bg: #f6f8fc;
+            --surface: #eef2f7;
+            --card: #ffffff;
+            --border: rgba(15, 23, 42, 0.1);
+            --border-bright: rgba(15, 23, 42, 0.18);
+            --text: #0f172a;
+            --muted: #475569;
+            --accent: #FF4A01;
+            --accent2: #FFB020;
+            --accent3: #FF8C1A;
+        }
+
+        :root[data-theme="light"] .nav {
+            background: rgba(255, 255, 255, 0.88);
+        }
+
+        :root[data-theme="light"] .hero-bg img {
+            filter: brightness(0.45) saturate(0.85);
+        }
+
+        :root[data-theme="light"] .hero-bg-gradient {
+            background:
+                linear-gradient(to top, var(--bg) 0%, rgba(246, 248, 252, 0.78) 45%, rgba(246, 248, 252, 0.45) 100%),
+                linear-gradient(135deg, rgba(2, 132, 199, 0.1) 0%, transparent 50%);
+        }
+
+        :root[data-theme="light"] .pill {
+            background: rgba(255, 255, 255, 0.8);
+            color: var(--text);
+        }
+
+        :root[data-theme="light"] .pill.accent {
+            background: rgba(255, 74, 1, 0.1);
+            border-color: rgba(255, 74, 1, 0.35);
+            color: #e64300;
+        }
+
+        :root[data-theme="light"] .pill.accent2 {
+            background: rgba(255, 176, 32, 0.16);
+            border-color: rgba(245, 158, 11, 0.45);
+            color: #b45309;
+        }
+
+        :root[data-theme="light"] .pill.purple {
+            background: rgba(255, 140, 26, 0.12);
+            color: #c2410c;
+        }
+
+        /* Light mode: CTA, gallery, video, buttons */
+        :root[data-theme="light"] .cta-bg {
+            background: linear-gradient(135deg, #fff7ed, #ffedd5);
+        }
+
+        :root[data-theme="light"] .cta-bg::before {
+            background:
+                radial-gradient(ellipse 60% 60% at 20% 50%, rgba(255, 74, 1, 0.12) 0%, transparent 70%),
+                radial-gradient(ellipse 50% 50% at 80% 30%, rgba(255, 176, 32, 0.16) 0%, transparent 70%);
+        }
+
+        :root[data-theme="light"] .cta-title {
+            color: #0f172a;
+        }
+
+        :root[data-theme="light"] .cta-desc {
+            color: #475569;
+        }
+
+        :root[data-theme="light"] .gallery-main {
+            background: #eef2f7;
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.1);
+        }
+
+        :root[data-theme="light"] .video-quality-tag {
+            color: #0f172a;
+            background: rgba(15, 23, 42, 0.05);
+            border-color: rgba(15, 23, 42, 0.14);
+        }
+
+        :root[data-theme="light"] .video-badge {
+            background: rgba(255, 74, 1, 0.08);
+            border-color: rgba(255, 74, 1, 0.25);
+        }
+
+        :root[data-theme="light"] .video-preview-card:hover {
+            border-color: rgba(255, 74, 1, 0.4);
+        }
+
+        :root[data-theme="light"] .video-player-wrapper {
+            box-shadow: 0 16px 40px rgba(15, 23, 42, 0.18);
+        }
+
+        :root[data-theme="light"] .btn-primary {
+            background: linear-gradient(135deg, #FF4A01 0%, #FF8C1A 58%, #FFD166 100%);
+            color: #0a0a0a;
+            font-weight: 700;
+        }
+
+        :root[data-theme="light"] .btn-primary:hover {
+            box-shadow: 0 12px 30px rgba(255, 74, 1, 0.35);
+        }
+
+        :root[data-theme="light"] .btn-ghost:hover {
+            border-color: rgba(255, 74, 1, 0.5);
+            background: rgba(255, 74, 1, 0.06);
+        }
+
+        :root[data-theme="light"] .tech-item::before {
+            background: linear-gradient(135deg, rgba(255, 74, 1, 0.1), transparent);
+        }
+
+        :root[data-theme="light"] .tech-item:hover {
+            border-color: rgba(255, 74, 1, 0.4);
+            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
+        }
+
+        :root[data-theme="light"] .feature-check {
+            background: rgba(255, 74, 1, 0.1);
+            border-color: rgba(255, 74, 1, 0.28);
+        }
+
+        :root[data-theme="light"] .gallery-thumb.active {
+            box-shadow: 0 4px 15px rgba(255, 74, 1, 0.25);
+        }
+
+        :root[data-theme="light"] .cursor-ring {
+            border-color: rgba(255, 74, 1, 0.45);
+        }
+
+        :root[data-theme="light"] .video-gdrive-btn {
+            background: rgba(255, 74, 1, 0.08);
+            border-color: rgba(255, 74, 1, 0.3);
+        }
+
+        .detail-controls {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-left: 10px;
+        }
+
+        .lang-toggle {
+            display: inline-flex;
+            align-items: center;
+            padding: 3px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-bright);
+            height: 36px;
+        }
+
+        .lang-btn {
+            border: none;
+            background: transparent;
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            padding: 0 11px;
+            height: 28px;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            font-family: inherit;
+        }
+
+        .lang-btn.active {
+            background: #ffffff;
+            color: #080810;
+        }
+
+        .theme-toggle {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-bright);
+            color: var(--text);
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .theme-toggle:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        :root[data-theme="light"] .lang-toggle,
+        :root[data-theme="light"] .theme-toggle {
+            background: rgba(15, 23, 42, 0.04);
+            color: #0f172a;
+        }
+
+        :root[data-theme="light"] .lang-btn.active {
+            background: #0f172a;
+            color: #ffffff;
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -1079,21 +1280,88 @@
             }
         }
 
+        @media (hover: none), (pointer: coarse) {
+            .cursor,
+            .cursor-ring {
+                display: none !important;
+            }
+        }
+
+        @media(max-width:768px) {
+            .nav {
+                padding: 12px 16px;
+            }
+
+            .nav-logo,
+            .nav-dot,
+            #navStatus {
+                display: none;
+            }
+
+            .back-btn {
+                padding: 7px 13px;
+                font-size: 12.5px;
+                gap: 6px;
+            }
+
+            .detail-controls {
+                margin-left: 0;
+            }
+        }
+
         @media(max-width:600px) {
+            .hero {
+                min-height: 72vh;
+                padding: 96px 18px 44px;
+            }
+
+            .main {
+                padding: 0 18px 72px;
+            }
+
+            .block {
+                margin-bottom: 56px;
+            }
+
             .stats-row {
                 grid-template-columns: repeat(2, 1fr);
+                margin-bottom: 56px;
+            }
+
+            .stat-cell {
+                padding: 20px 14px;
+            }
+
+            .stat-n {
+                font-size: 1.9rem;
             }
 
             .tech-grid {
-                grid-template-columns: repeat(3, 1fr);
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
             }
 
             .hero-title {
-                font-size: 2.8rem;
+                font-size: clamp(2.1rem, 9vw, 2.8rem);
+                margin-bottom: 20px;
             }
 
             .hero-meta-row {
                 gap: 8px;
+            }
+
+            .pill {
+                padding: 5px 12px;
+                font-size: 12px;
+            }
+
+            .overview-actions {
+                width: 100%;
+            }
+
+            .overview-actions .btn {
+                width: 100%;
+                justify-content: center;
             }
 
             .gallery-layout {
@@ -1101,7 +1369,7 @@
             }
 
             .cta-section {
-                padding: 40px 20px;
+                padding: 36px 18px;
             }
 
             .cta-btns {
@@ -1138,12 +1406,34 @@
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                 <path d="M19 12H5M5 12l7 7M5 12l7-7" />
             </svg>
-            Back to Portfolio
+            <span data-i18n="back_portfolio">Back to Portfolio</span>
         </a>
         <div class="nav-logo">MF.IO</div>
         <div class="nav-right">
             <div class="nav-dot"></div>
             <span id="navStatus">Loading…</span>
+            <div class="detail-controls">
+                <div class="lang-toggle" role="group" aria-label="Language switcher">
+                    <button type="button" class="lang-btn" data-lang="id" onclick="setLanguage('id')">ID</button>
+                    <button type="button" class="lang-btn active" data-lang="en" onclick="setLanguage('en')">EN</button>
+                </div>
+                <button type="button" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme" title="Toggle Dark/Light Theme">
+                    <svg id="themeIconSun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v2"></path>
+                        <path d="M12 20v2"></path>
+                        <path d="m4.93 4.93 1.41 1.41"></path>
+                        <path d="m17.66 17.66 1.41 1.41"></path>
+                        <path d="M2 12h2"></path>
+                        <path d="M20 12h2"></path>
+                        <path d="m6.34 17.66-1.41 1.41"></path>
+                        <path d="m19.07 4.93-1.41 1.41"></path>
+                    </svg>
+                    <svg id="themeIconMoon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+                        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+                    </svg>
+                </button>
+            </div>
         </div>
     </nav>
 
@@ -1168,27 +1458,36 @@
 
         <!-- Description -->
         <div class="block" id="descBlock">
-            <div class="section-label">Overview</div>
+            <div class="section-label" data-i18n="sec_overview">Overview</div>
             <div class="description-block">
                 <div class="desc-big" id="descBig"></div>
                 <div class="desc-body">
                     <div id="descBody" style="margin-bottom: 24px;"></div>
                     <div class="overview-actions"
                         style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center;">
+                        <a href="#" id="liveBtn" target="_blank" rel="noopener noreferrer" class="btn btn-primary"
+                            style="display: none; position: relative; z-index: 50; align-items: center; gap: 8px; width: fit-content; padding: 12px 24px; border-radius: 50px;">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                                <polyline points="15 3 21 3 21 9"></polyline>
+                                <line x1="10" y1="14" x2="21" y2="3"></line>
+                            </svg>
+                            <span data-i18n="btn_live">Visit Live Site</span>
+                        </a>
                         <a href="#" id="githubBtn" target="_blank" class="btn btn-ghost"
                             style="display: none; position: relative; z-index: 50; align-items: center; gap: 8px; width: fit-content; padding: 12px 24px; border-radius: 50px;">
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
                                 <path
                                     d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
                             </svg>
-                            View Source Code
+                            <span data-i18n="btn_source">View Source Code</span>
                         </a>
                         <a href="#videoBlock" id="videoBtn" class="btn btn-primary"
                             style="display: none; position: relative; z-index: 50; align-items: center; gap: 8px; width: fit-content; padding: 12px 24px; border-radius: 50px;">
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
                                 <polygon points="5 3 19 12 5 21 5 3"></polygon>
                             </svg>
-                            Watch Video Preview
+                            <span data-i18n="btn_video">Watch Video Preview</span>
                         </a>
                     </div>
                 </div>
@@ -1197,13 +1496,13 @@
 
         <!-- Tech Stack -->
         <div class="block" id="techBlock">
-            <div class="section-label">Tech Stack</div>
+            <div class="section-label" data-i18n="sec_tech">Tech Stack</div>
             <div class="tech-grid" id="techGrid"></div>
         </div>
 
         <!-- Features -->
         <div class="block" id="featuresBlock">
-            <div class="section-label">Key Features</div>
+            <div class="section-label" data-i18n="sec_features">Key Features</div>
             <div class="features-grid" id="featuresList"></div>
         </div>
 
@@ -1243,7 +1542,7 @@
 
         <!-- Gallery -->
         <div class="block" id="galleryBlock">
-            <div class="section-label">Gallery</div>
+            <div class="section-label" data-i18n="sec_gallery">Gallery</div>
             <div class="gallery-showcase">
                 <div class="gallery-main" id="galleryMain">
                     <!-- main img injected here -->
@@ -1259,9 +1558,9 @@
             <div class="cta-bg"></div>
             <div class="cta-border"></div>
             <div class="cta-content">
-                <p class="cta-eyebrow">Let's Build Together</p>
-                <h2 class="cta-title">Interested in similar work?</h2>
-                <p class="cta-desc">Have a project in mind? Let's discuss how I can help bring your ideas to life with
+                <p class="cta-eyebrow" data-i18n="cta_eyebrow">Let's Build Together</p>
+                <h2 class="cta-title" data-i18n="cta_title">Interested in similar work?</h2>
+                <p class="cta-desc" data-i18n="cta_desc">Have a project in mind? Let's discuss how I can help bring your ideas to life with
                     modern tech and clean architecture.</p>
                 <div class="cta-btns">
                     <a href="index.html#contact" class="btn btn-primary">
@@ -1269,10 +1568,10 @@
                             stroke-width="2">
                             <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
                         </svg>
-                        Get in Touch
+                        <span data-i18n="cta_contact">Get in Touch</span>
                     </a>
                     <a href="index.html#portfolio" class="btn btn-ghost">
-                        View All Projects
+                        <span data-i18n="cta_projects">View All Projects</span>
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="2">
                             <path d="M5 12h14M12 5l7 7-7 7" />
@@ -1342,7 +1641,7 @@
             },
             1: {
                 title: "Souvenir Studio",
-                category: "UI Frontend",
+                category: "Web Development",
                 year: "2024",
                 status: "Completed",
                 client: "Academic Project",
@@ -1354,7 +1653,7 @@
                 video: "https://drive.google.com/file/d/1RhziT0hYboXDXkrjRCxv2El7oRXP40Le/view?usp=sharing",
                 videoTitle: "Souvenir Studio — UI / UX Interactive Walkthrough",
                 videoCaption: "Demonstrasi video antarmuka Souvenir Studio yang dibangun dengan HTML, CSS, dan JavaScript murni. Menampilkan alur interaksi responsif, transisi halaman, dan tampilan katalog souvenir.",
-                catKey: "ui",
+                catKey: "web",
                 github: "#",
                 tech: [
                     { name: "HTML5", icon: "🔶" },
@@ -1426,7 +1725,7 @@
             },
             3: {
                 title: "Laundrify",
-                category: "UI Frontend",
+                category: "Web Development",
                 year: "2025",
                 status: "Completed",
                 client: "Revou Project",
@@ -1435,7 +1734,7 @@
                 description: "Laundrify adalah website company profile yang responsif untuk layanan laundry. Fokus utama proyek ini adalah membangun antarmuka yang modern, terstruktur, dan sesuai dengan identitas branding bisnis.",
                 descShort: "A modern, responsive, and user-friendly company profile website.",
                 image: "assets/img/laundrify.png",
-                catKey: "ui",
+                catKey: "web",
                 github: "#",
                 tech: [
                     { name: "HTML5", icon: "🔶" }, { name: "CSS3", icon: "🔷" }, { name: "JavaScript", icon: "🟡" },
@@ -1541,6 +1840,159 @@
                     { n: "NLTK", l: "NLP Pipeline" },
                     { n: "Streamlit", l: "Interactive UI" }
                 ]
+            },
+            6: {
+                title: "Marcom Event Calendar",
+                category: "Web Development",
+                year: "2026",
+                status: "Completed",
+                client: "Indosat Ooredoo Hutchison (Internship)",
+                duration: "Internship Project",
+                role: "Full-Stack / Web Developer",
+                description: "Marcom Event Calendar adalah aplikasi web internal yang dikembangkan selama masa magang di Indosat Ooredoo Hutchison (East Java) untuk mempermudah tim Marketing Communication mengelola, memantau, dan mendokumentasikan jadwal event secara terpusat.\n\nSistem ini mendukung pemisahan kalender Branch dan Regional, mode tampilan fleksibel (Day, Week, Month, Year), filter kategori agenda, pencarian event cepat, serta fitur capture jadwal instan untuk kebutuhan pelaporan tim.",
+                descShort: "Sistem manajemen kalender event terpusat untuk tim Marcom Indosat East Java dengan tampilan Branch & Regional.",
+                image: "assets/img/indosat-marcom-calendar.jpg",
+                liveUrl: "https://marcom-event-calendar.onrender.com",
+                catKey: "web",
+                github: "#",
+                tech: [
+                    { name: "HTML5", icon: "🔶" },
+                    { name: "CSS3", icon: "🔷" },
+                    { name: "JavaScript", icon: "🟡" },
+                    { name: "REST API", icon: "🔌" },
+                    { name: "Render", icon: "☁️" }
+                ],
+                features: [
+                    "Manajemen kalender terpisah untuk Branch Calendar & Regional Calendar",
+                    "Mode tampilan jadwal fleksibel: Day, Week, Month, dan Year",
+                    "Pencarian dan filter event berdasarkan kategori maupun wilayah",
+                    "Fitur Capture tampilan kalender instan untuk laporan tim",
+                    "Daftar agenda terstruktur pada menu Event Lists & Dashboard",
+                    "Sistem autentikasi pengguna untuk pengelolaan jadwal internal"
+                ],
+                gallery: [
+                    "assets/img/indosat-marcom-calendar.jpg"
+                ],
+                stats: [
+                    { n: "2", l: "Calendar Scopes" },
+                    { n: "4", l: "View Modes" },
+                    { n: "Live", l: "Deployment" },
+                    { n: "IOH", l: "Internship" }
+                ]
+            },
+            7: {
+                title: "Otomasi Rekap Settlement",
+                category: "Workflow Automation",
+                year: "2026",
+                status: "Completed",
+                client: "Indosat Ooredoo Hutchison (Internship)",
+                duration: "Internship Project",
+                role: "Backend & Automation Engineer",
+                description: "Proyek otomasi proses bisnis berbasis n8n yang dibangun selama magang di Indosat untuk mempercepat alur rekapitulasi dokumen settlement dan nota operasional.\n\nWorkflow ini berjalan otomatis mulai dari pembacaan input Trigger Form dan Google Sheets, penyaringan serta pengurutan data, pemrosesan logika kustom (Code Node), hingga percabangan paralel untuk menyalin template Master Rekap & Master Nota, mengganti nama file secara dinamis, dan memperbarui baris data secara akurat tanpa intervensi manual.",
+                descShort: "Otomasi end-to-end rekapitulasi dokumen settlement dan nota menggunakan workflow n8n dan Google Sheets API.",
+                image: "assets/img/indosat-n8n-settlement.jpg",
+                catKey: "data",
+                github: "#",
+                tech: [
+                    { name: "n8n", icon: "⚡" },
+                    { name: "JavaScript", icon: "🟡" },
+                    { name: "Google Sheets API", icon: "📊" },
+                    { name: "REST API / HTTP", icon: "🌐" },
+                    { name: "Webhook / Form", icon: "🔗" }
+                ],
+                features: [
+                    "Trigger otomatis dari pengisian form pengajuan settlement",
+                    "Integrasi pembacaan, filter, dan pengurutan baris Google Sheets",
+                    "Pemrosesan transformasi data menggunakan JavaScript Code Node",
+                    "Eksekusi paralel untuk duplikasi & rename Master Rekap dan Master Nota",
+                    "Sinkronisasi dan update otomatis status baris pada sheet Rekap & Nota",
+                    "Meminimalkan human error dan memangkas waktu rekapitulasi manual"
+                ],
+                gallery: [
+                    "assets/img/indosat-n8n-settlement.jpg"
+                ],
+                stats: [
+                    { n: "12+", l: "Workflow Nodes" },
+                    { n: "n8n", l: "Engine" },
+                    { n: "Auto", l: "Sync Sheets" },
+                    { n: "IOH", l: "Internship" }
+                ]
+            },
+            8: {
+                title: "E-Magz EJ",
+                category: "Web Development",
+                year: "2026",
+                status: "Completed",
+                client: "Indosat Ooredoo Hutchison (Internship)",
+                duration: "Internship Project",
+                role: "Frontend / Web Developer",
+                description: "E-Magz EJ adalah portal baca dan arsip majalah digital internal untuk wilayah Indosat East Java. Platform ini mengonsolidasikan belasan edisi majalah bulanan ke dalam satu katalog web modern yang mudah diakses oleh seluruh tim.\n\nSetiap edisi ditampilkan secara visual lengkap dengan informasi volume, bulan terbit, penanda edisi terbaru, serta akses baca langsung yang responsif baik di desktop maupun perangkat mobile.",
+                descShort: "Portal baca dan arsip majalah digital terpusat untuk internal Indosat East Java.",
+                image: "assets/img/indosat-emagz.jpg",
+                liveUrl: "https://emagz-ej.vercel.app",
+                catKey: "web",
+                github: "#",
+                tech: [
+                    { name: "HTML5", icon: "🔶" },
+                    { name: "CSS3", icon: "🔷" },
+                    { name: "JavaScript", icon: "🟡" },
+                    { name: "Vercel", icon: "▲" }
+                ],
+                features: [
+                    "Katalog arsip majalah digital terpusat (19+ volume edisi bulanan)",
+                    "Highlight otomatis untuk edisi majalah terbaru",
+                    "Akses baca langsung dan tautan eksternal tiap edisi",
+                    "Indikator status koneksi data katalog secara real-time",
+                    "Desain kartu visual yang bersih dan responsif di berbagai perangkat"
+                ],
+                gallery: [
+                    "assets/img/indosat-emagz.jpg"
+                ],
+                stats: [
+                    { n: "19+", l: "Editions" },
+                    { n: "100%", l: "Responsive" },
+                    { n: "Vercel", l: "Hosted" },
+                    { n: "IOH", l: "Internship" }
+                ]
+            },
+            9: {
+                title: "Mapping Visit",
+                category: "Web Development",
+                year: "2026",
+                status: "Completed",
+                client: "Indosat Ooredoo Hutchison (Internship)",
+                duration: "Internship Project",
+                role: "Full-Stack / GIS Web Developer",
+                description: "Mapping Visit adalah aplikasi web responsif (mobile-first) untuk pemantauan dan pemetaan kunjungan lapangan (Field Visit) secara real-time selama magang di Indosat.\n\nPetugas lapangan dapat menginput laporan kegiatan (Kunjungan Rutin, Verifikasi Lapangan, Monitoring Titik), mengunggah foto bukti langsung dari kamera ponsel, serta memverifikasi titik koordinat GPS secara akurat. Seluruh titik kunjungan divisualisasikan pada peta interaktif lengkap dengan filter petugas, rentang waktu, dan integrasi navigasi ke Google Maps.",
+                descShort: "Aplikasi web responsif untuk monitoring dan pemetaan kunjungan lapangan berbasis GPS real-time, foto bukti, dan peta interaktif.",
+                image: "assets/img/indosat-mapping-visit.jpg",
+                liveUrl: "https://monitoring-visit.vercel.app",
+                catKey: "web",
+                github: "#",
+                tech: [
+                    { name: "JavaScript", icon: "🟡" },
+                    { name: "Leaflet.js", icon: "🗺️" },
+                    { name: "OpenStreetMap", icon: "📍" },
+                    { name: "Geolocation API", icon: "📡" },
+                    { name: "Vercel", icon: "▲" }
+                ],
+                features: [
+                    "Visualisasi titik kunjungan petugas secara real-time di peta interaktif",
+                    "Input laporan kunjungan dengan kategori kegiatan lapangan",
+                    "Unggah foto bukti lapangan langsung dari kamera HP atau galeri",
+                    "Verifikasi titik koordinat GPS otomatis (Latitude & Longitude) beserta peta mini",
+                    "Daftar riwayat kunjungan dengan filter nama petugas, pencarian, dan periode waktu",
+                    "Integrasi pintasan langsung dari titik kunjungan ke Google Maps"
+                ],
+                gallery: [
+                    "assets/img/indosat-mapping-visit.jpg"
+                ],
+                stats: [
+                    { n: "Live", l: "GPS Tracking" },
+                    { n: "GIS", l: "Interactive Map" },
+                    { n: "Mobile", l: "First UI" },
+                    { n: "IOH", l: "Internship" }
+                ]
             }
         };
 
@@ -1586,8 +2038,8 @@
             const p = projects[id];
             if (!p) { location.href = 'index.html#portfolio'; return; }
 
-            const accent = catAccent[p.catKey] || '#00d9ff';
-            document.documentElement.style.setProperty('--accent', accent);
+            window.__projectAccent = catAccent[p.catKey] || '#00d9ff';
+            applyProjectAccent();
 
             document.title = `${p.title} — Muhammad Farid`;
 
@@ -1597,7 +2049,7 @@
             // Hero
             const heroBg = document.getElementById('heroBgImg');
             heroBg.src = p.image;
-            document.getElementById('heroCategory').textContent = `0${parseInt(id) + 1} — ${p.category}`;
+            document.getElementById('heroCategory').textContent = `${String(parseInt(id) + 1).padStart(2, '0')} — ${p.category}`;
             document.getElementById('heroTitle').innerHTML = `${p.title.split(' ')[0]} <span>${p.title.split(' ').slice(1).join(' ')}</span>`;
 
             const metaRow = document.getElementById('heroMeta');
@@ -1620,6 +2072,17 @@
             // Description
             document.getElementById('descBig').textContent = p.descShort;
             document.getElementById('descBody').textContent = p.description;
+
+            // Live Site Button
+            const liveBtn = document.getElementById('liveBtn');
+            if (liveBtn) {
+                if (p.liveUrl && p.liveUrl !== '#') {
+                    liveBtn.style.display = 'inline-flex';
+                    liveBtn.href = p.liveUrl;
+                } else {
+                    liveBtn.style.display = 'none';
+                }
+            }
 
             // GitHub Button
             const ghBtn = document.getElementById('githubBtn');
@@ -1860,9 +2323,90 @@
         });
 
         /* ══════════════════════════════════
+           THEME & LANGUAGE
+        ══════════════════════════════════ */
+        let currentTheme = localStorage.getItem('portfolio_theme') || 'dark';
+        let currentLang = localStorage.getItem('portfolio_lang') || 'en';
+
+        const detailTranslations = {
+            en: {
+                back_portfolio: "Back to Portfolio",
+                sec_overview: "Overview",
+                btn_live: "Visit Live Site",
+                btn_source: "View Source Code",
+                btn_video: "Watch Video Preview",
+                sec_tech: "Tech Stack",
+                sec_features: "Key Features",
+                sec_gallery: "Gallery",
+                cta_eyebrow: "Let's Build Together",
+                cta_title: "Interested in similar work?",
+                cta_desc: "Have a project in mind? Let's discuss how I can help bring your ideas to life with modern tech and clean architecture.",
+                cta_contact: "Get in Touch",
+                cta_projects: "View All Projects"
+            },
+            id: {
+                back_portfolio: "Kembali ke Portofolio",
+                sec_overview: "Ringkasan",
+                btn_live: "Kunjungi Situs",
+                btn_source: "Lihat Kode Sumber",
+                btn_video: "Tonton Video Preview",
+                sec_tech: "Tech Stack",
+                sec_features: "Fitur Utama",
+                sec_gallery: "Galeri",
+                cta_eyebrow: "Mari Berkolaborasi",
+                cta_title: "Tertarik dengan proyek serupa?",
+                cta_desc: "Punya ide proyek? Mari berdiskusi bagaimana saya dapat membantu mewujudkan ide Anda dengan teknologi modern dan arsitektur yang rapi.",
+                cta_contact: "Hubungi Saya",
+                cta_projects: "Lihat Semua Proyek"
+            }
+        };
+
+        function applyProjectAccent() {
+            const root = document.documentElement;
+            if (currentTheme === 'light') {
+                root.style.removeProperty('--accent');
+            } else if (window.__projectAccent) {
+                root.style.setProperty('--accent', window.__projectAccent);
+            }
+        }
+
+        function setTheme(theme) {
+            currentTheme = theme === 'light' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', currentTheme);
+            applyProjectAccent();
+            localStorage.setItem('portfolio_theme', currentTheme);
+            const sun = document.getElementById('themeIconSun');
+            const moon = document.getElementById('themeIconMoon');
+            if (sun && moon) {
+                sun.style.display = currentTheme === 'dark' ? 'block' : 'none';
+                moon.style.display = currentTheme === 'light' ? 'block' : 'none';
+            }
+        }
+
+        function toggleTheme() {
+            setTheme(currentTheme === 'dark' ? 'light' : 'dark');
+        }
+
+        function setLanguage(lang) {
+            currentLang = lang === 'id' ? 'id' : 'en';
+            localStorage.setItem('portfolio_lang', currentLang);
+            document.documentElement.lang = currentLang;
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.lang === currentLang);
+            });
+            const dict = detailTranslations[currentLang] || detailTranslations.en;
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.dataset.i18n;
+                if (dict[key]) el.textContent = dict[key];
+            });
+        }
+
+        /* ══════════════════════════════════
            INIT
         ══════════════════════════════════ */
         document.addEventListener('DOMContentLoaded', () => {
+            setTheme(currentTheme);
+            setLanguage(currentLang);
             init();
             setTimeout(checkReveal, 200);
         });
